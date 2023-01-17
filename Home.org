@@ -332,7 +332,7 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 | =--duration=    | ANY   | 30m     | Maximum duration (AreTomo sometimes hangs) |
 
 
-** SNARTomoFrameCalc **
+** SNARTomoFrameCalc
 
 I have written a script called SNARTomoFrameCalc which generates the frames file. It requires two general pieces of information (along with some other parameters):
 

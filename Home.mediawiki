@@ -1,0 +1,806 @@
+Welcome to the snartomo wiki!
+====== SNARTomo ======
+
+SNARTomo is our set of scripts for on-the-fly tomographic reconstruction. 
+{{ :computers:snartomo2.png?direct&200|}}
+The name is derived from the programs that were originally run by it:
+
+  * __S__ee-tee-eff-find-four (CTFFIND4)
+  * __N__ewstack, from IMOD
+  * __AR__e__Tomo__
+
+We since added other functionalities, such as MotionCor2, IMOD, Topaz, PACE, and JANNI, but the name remains.
+
+Now on GitHub: [[https://github.com/rubenlab/snartomo]]
+
+===== Changelog ======
+
+  * 2022-12-09 -- posted on GitHub
+  * 2022-11-28 -- added FrameCalc to generate MotionCor frames file
+  * 2022-11-18 -- PACE version can accept multiple targets files
+  * 2022-09-08 -- contour-removal implemented
+  * 2022-08-02 -- AreTomo 1.2.5 now the default
+  * 2022-07-25 -- denoising using JANNI
+  * 2022-07-22 -- dose-fitting implemented
+  * 2022-03-12 -- can use example MDOC file as input
+  * 2022-03-09 -- denoising (2D) using Topaz
+  * 2022-02-28 -- can compute reconstruction using IMOD instead of AreTomo
+  * 2022-02-07 -- exits upon unfamiliar command-line options
+  * 2021-12-12 -- all options can be set from command line
+  * 2021-12-11 -- times out after specified number of minutes
+  * 2021-12-09 -- on-the-fly mode works correctly
+
+===== Web Interface ======
+
+SNARTomoGUI is a web interface to help you generate a SNARTomo command.
+
+[[https://rubenlab.github.io/snartomo-gui/#/]]
+
+----
+
+===== Getting started: Inputs =====
+
+The following are required for both SNARTomoPACE and SNARTomoClassic.
+
+==== Frame file ====
+
+//NEW! (2022-11-28)// -- [[computers:snartomo#snartomoframecalc|SNARTomoFrameCalc]] generates this file, given a few inputs.
+
+The frame file is used by MotionCor2 for dose-weighting. It is a text file containing the following three values, separated by spaces:
+
+  - The number of frames to include
+  - The number of EER frames to merge in each motion-corrected frame
+  - The dose per EER frame
+
+The first value will probably simply be the total number of frames collected. However, you might limit the number frames to include if, for example, your exposure was too long, and you want to keep only the least radiation-damaged frames.
+
+For the second value, a reasonable rule of thumb is to accumulate 0.15-0.20 electrons per Å<sup>2</sup>. For example, at a dose of 3e/Å<sup>2</sup> distributed over 600 frames, the dose per EER frame would be 0.005. To accumulate 0.15e/Å<sup>2</sup>, you would need to merge 0.15/(3/600) = 30 frames. The line in the frame file would thus be:
+
+''600 30 0.005''
+
+In theory, a frames file can have multiple lines, if for example the first N frames were to be handled differently than the next M frames. However, we haven't tested this functionality yet.
+
+For more information about dose fractionation, see [[emstuff:eer|the EER Fractionation wiki]].
+
+==== Gain file ====
+
+The gain file is used to compensate for systematic errors in the camera. 
+
+The gain file can either be in TIFF or MRC format. If it's in TIFF format, SNARTomo will automatically convert it to MRC for use with MotionCor2.
+
+----
+
+===== SNARTomoPACE =====
+
+//UNDER CONSTRUCTION//
+
+PACE is a data-collection scheme developed by Rado Danev and colleagues. Briefly, it uses beam shift to collect multiple tilt series in parallel, which bypasses the rate-limiting step in tomographic data collection: stage movement.
+
+Data collection is much faster, and is organized differently, compared to typical SerialEM data collection. Thus, the rate-limiting steps have been parallelized.
+
+==== PACE: Quick Start ====
+
+An example of usage is:
+
+''snartomo-pace %%--%%target_files //"target_file*.txt"// %%--%%gain_file //gain_reference// %%--%%frame_file //motioncor_frame_file// %%--%%last_tilt //last_tilt_angle// %%--%%eer_dir //frames// %%--%%outdir //output_directory// %%--%%live''
+
+More detailed usage will be described below.
+
+----
+
+==== PACE: Requirements ====
+
+The following requirements are specific to SNARTomoPACE. These are in addition to the requirements of a gain file and a frame file.
+
+=== Target files ===
+
+A key input for SNARTomoPace is one or more target files, typically with a filename of the 
+form ''*_tgts.txt''. SNARTomoPACE expects the tilt-series MDOC files (typically with a filename of the form ''*ts*.mdoc'') to be in the same directory as the target file.
+
+To briefly summarize how SNARTomoPACE works, it reads the target file, and determines the name of the associated tilt-series MDOC files. New EER files are then scanned, in the sequence in which the corresponding tilt-series MDOC file appears in the target file.
+
+SNARTomoPACE, as of 2022-11-18 accepts multiple targets files. If more than one is specified, they must be enclosed in quotes.
+
+=== Last angle ===
+
+In on-the-fly mode, SNARTomoPACE needs a signal to decide when to start computing the 3D reconstruction. That signal is when the last angle in the last tilt series in the target file is reached.
+
+//NOTE1//: If you leave out the ''%%--%%live'' flag, you don't need this parameter. Instead, SNARTomo will simply search the contents of the MDOC files, assuming that they are complete.
+
+//NOTE2//: The last angle does not necessarily correspond to the //**highest**// tilt angle, simply the chronologically //**last**// tilt angle. Under typical usage, the last tilt angle will generally be the most-negative angle.
+
+//NOTE3//: It is assumed that every tilt series is collected to the same last angle. If the last angle varies, the program may get stuck while looking for an EER file which will never exist. Instead, run SNARTomoPACE separately for tilt series which are collected to a different last angle.
+
+----
+
+==== PACE: Getting started ====
+
+SNARTomo runs on our on-the-fly server (codenamed "Lorelei"). To log in to the guest account:
+
+''ssh rubsak-guest@10.143.192.4''
+
+SerialEM under our default settings will write data to ''/mnt/f4server/TemScripting/EF-Falcon/''
+
+That account on that machine is set up to run SNARTomo without any special setup. The full path of SNARTomo is ''/home/rubsak-admin/bin/snartomo-pace'', , but the full path is not required, since that directory is in the default [[computers:bash:profile#path|$PATH]].
+
+Most settings have a default value. The following parameters are required:
+
+  * ''%%--%%target_files'' -- If more than one target file is specified, surround them in quotes.
+  * ''%%--%%last_tilt'' -- If you're not running SNARTomoPACE in live mode, this parameter is optional.
+  * ''%%--%%gain_file''
+
+In principle, you could simply type ''snartomo-pace %%--%%target_files //"target_files*.txt"// %%--%%gain_file //gain_reference// %%--%%last_tilt //last_tilt_angle//'' without any further options specified.  This is not recommended. Instead, I recommend a "dry run", as described below. 
+
+Even better, enter ''snartomo-pace %%--%%help'' (or ''snartomo-pace -h'') to see the full list of settings.  
+[[computers:snartomo#settings|More information about the specific options]] can be found below.
+
+==== PACE: Dry run ====
+
+I recommend performing a dry run, with the ''%%--%%testing'' option. 
+
+In contrast to SNARTomoClassic, I recommend directing the output to a test directory. The test run creates dummy files, which may confuse the script when you execute a real run.
+
+''snartomo-pace %%--%%target_files //"target_files*.txt"// %%--%%gain_file //gain_reference// %%--%%frame_file //motioncor_frame_file// %%--%%last_tilt //last_tilt_angle// %%--%%eer_dir //frames// %%--%%outdir //output_directory// **%%--%%testing**''
+
+The information written to the screen before SNARTomo starts looking for individual files includes summaries of how to use SNARTomo, and the settings used. Also note the //Validation// section. If required inputs are missing, they will be noted here. Some sanity checks will be performed here, to make sure your parameters are sensible.
+
+If you are still collecting data, SNARTomo will continue to look for new files, and will not stop on its own. Enter ''ctrl-c'' to exit from a dry run.
+
+Since SNARTomoPACE is parallelized, it produces output faster, and in a wider variety. Only a summary is written to the console terminal, for example, validation, and a summary of detected files. Instead, more detailed information will be written to specialized files in the ''Logs'' output subdirectory. The main log file, ''Logs/snartomo.txt'', will closely resemble the screen output. The MotionCor2 output file, ''Logs/motioncor2.txt'', will contain the detailed screen output of MotionCor2, et cetera. A more complete list of the log files is listed in the [[computers:snartomo#outputs|Outputs section]].
+
+----
+
+==== Batch vs. live mode ====
+
+Once you are satisfied with the results of the dry run, remove the ''%%--%%testing'' flag. 
+
+The two general ways to process data using SNARTomoPACE are: live (on-the-fly) and batch modes.
+
+=== Batch mode ===
+
+In batch mode, the last tilt angle is not required.
+
+''snartomo-pace %%--%%target_files //"target_files*.txt"// %%--%%gain_file //gain_reference// %%--%%frame_file //motioncor_frame_file//%%--%%eer_dir //frames// %%--%%outdir //output_directory//''
+
+In batch mode, the MDOC files will be assumed to be complete, and SNARTomoPACE will not continuously look for new EER files.
+
+=== Live mode ===
+
+In live mode, the ''%%--%%live'' flag tells SNARTomoPACE to look for new EER files continuously.  In addition, the ''%%--%%last_tilt'' flag tells SNARTomoPACE when to compute the 3D reconstructions.
+
+''snartomo-pace %%--%%target_files //"target_files*.txt"// %%--%%gain_file //gain_reference// %%--%%frame_file //motioncor_frame_file// **%%--%%last_tilt //last_tilt_angle//** %%--%%eer_dir //frames// %%--%%outdir //output_directory// **%%--%%live**''
+
+=== tmux/screen ===
+
+In both live and batch modes, there will be text written continuously to the screen, so it may be impractical to continue using that console. You might want to use [[computers:tmux|tmux]] to work elsewhere on the on-the-fly machine. If you would like to exit the session while SNARTomo is still running, you might want to start a [[computers:screen|screen]] session. Or you can simply leave that console open.
+
+----
+
+==== PACE: Settings ====
+
+For the most current settings, enter:
+
+  snartomo-pace --help
+
+You can alternatively enter ''snartomo-pace -h''
+
+Any of these parameters can be overridden on the command with the use of the appropriate flag, using the form:
+
+  snartomo-pace --flag_to-override=your_new value
+
+The ''='' is optional, and can be replaced by one or more spaces.
+
+Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/general-scripts-public/-/blob/master/bash/snippets/argumentparser/argumentparser_dynamic.sh|Markus Stabrin's argumentparser_dynamic.sh]].
+
+== Required ==
+^ Flag              ^ Type  ^ Default ^ Description ^
+| %%--%%target_files | FILE  | None    | Input target files, surround by quotes if more than one |
+| %%--%%gain_file    | FILE  | None    | Input gain file |
+
+== Global ==
+
+^ Flag              ^ Type  ^ Default                            ^ Description ^
+| %%--%%eer_dir        | DIR   | frames               | Input EER directory |
+| %%--%%frame_file     | ANY   | motioncor-frame.txt  | Input MotionCor2 frame file |
+| %%--%%live           | BOOL  | false                | On-the-fly mode |
+| %%--%%last_tilt      | FLOAT | None                 | Last tilt angle, degrees |
+| %%--%%tilt_tolerance | FLOAT | 0.2                  | Pixel size, Å/px |
+| %%--%%outdir         | ANY   | SNARTomo             | Output directory |
+| %%--%%apix           | FLOAT | -1.0                 | Pixel size, Å/px |
+| %%--%%testing        | BOOL  | false                | Testing mode |
+| %%--%%slow           | BOOL  | false                | In testing mode, simulates a delay in file creation |
+| %%--%%overwrite      | BOOL  | false                | Overwrite output directory (only if no EERs) |
+| %%--%%max_minutes    | INT   | 100                  | Maximum run time, minutes |
+| %%--%%verbosity      | INT   | 5                    | Verbosity level (0..9) |
+| %%--%%wait           | INT   | 2                    | Interval to check for new micrographs, seconds |
+| %%--%%kv             | FLOAT | 300.0                | Voltage, kV |
+| %%--%%gpus           | ANY   | "0 1 2"              | GPUs to use (space-delimited and in quotes if more than one) |
+
+== MotionCor2 ==
+
+^ Flag                ^ Type  ^ Default ^ Description ^
+| %%--%%motioncor_exe | ANY   | ~/rubsak-admin/local/motioncor/MotionCor2 | MotionCor2 executable |
+| %%--%%mcor_patches  | ANY   | '0 0'   | Number of patches in x y, delimited by spaces and in quotes |
+| %%--%%reffrm        | INT   | 1       | Reference frame (0: first, 1: middle) |
+| %%--%%do_splitsum   | BOOL  | False   | Split frames into half-sets |
+| %%--%%split_sum     | INT   | 0       | (Deprecated) Split frames into half-sets (0: no, 1: yes) |
+| %%--%%do_outstack   | BOOL  | False   | Write aligned stacks |
+| %%--%%min_frames    | INT   | 400     | Minimum number of EER frames before warning |
+| %%--%%max_frames    | INT   | 1200    | Maximum number of EER frames before warning |
+
+== CTFFIND4 ==
+
+^ Flag              ^ Type  ^ Default ^ Description ^
+| %%--%%ctffind_dir | ANY   | /home/rubsak-admin/local/ctffind/4.1.14/bin | CTFFIND executable directory |
+| %%--%%cs          | FLOAT | 2.7     | Spherical aberration constant |
+| %%--%%ac          | FLOAT | 0.07    | Amplitude contrast |
+| %%--%%box         | INT   | 512     | Tile size for power-spectrum calculation |
+| %%--%%res_lo      | FLOAT | 30.0    | Low-resolution limit for CTF fitting, Å |
+| %%--%%res_hi      | FLOAT | 9.0     | High-resolution limit for CTF fitting, Å |
+| %%--%%df_lo       | FLOAT | 30000.0 | Minimum defocus value, Å |
+| %%--%%df_hi       | FLOAT | 70000.0 | Maximum defocus value, Å |
+| %%--%%ast_step    | FLOAT | 100.0   | Astigmatism search step during fitting, Å |
+
+== JANNI ==
+
+^ Flag              ^ Type  ^ Default ^ Description ^
+| %%--%%do_janni      | BOOL | false     | Flag to denoise using JANNI|
+| %%--%%janni_env     | ANY  | janni_cpu | Conda environment |
+| %%--%%janni_exe     | ANY  | /home/rubsak-admin/local/miniconda3/4.10.3/envs/janni/bin/janni_denoise.py | JANNI executable |
+| %%--%%janni_model   | ANY  | /home/rubsak-admin/local/janni/gmodel_janni_20190703.h5 | JANNI model |
+| %%--%%janni_batch   | INT  | 24        | Number of patches predicted in parallel |
+| %%--%%janni_overlap | INT  | 4         | Overlap between patches, pixels |
+
+== Topaz ==
+
+^ Flag              ^ Type  ^ Default ^ Description ^
+| %%--%%do_topaz    | BOOL | false   | Flag to denoise using Topaz|
+| %%--%%topaz_exe   | ANY  | /home/rubsak-admin/local/miniconda3/4.10.3/envs/topaz/bin/topaz | Topaz executable |
+| %%--%%topaz_patch | INT  | 2048    | Patch size |
+| %%--%%topaz_env   | ANY  | topaz   | Conda environment |
+
+== DoseDiscriminator ==
+
+^ Flag                  ^ Type  ^ Default ^ Description ^
+| %%--%%dosefit_min     | FLOAT | 0.10    | Minimum dose rate allowed, as a fraction of maximum dose rate |
+| %%--%%dosefit_resid   | FLOAT | 0.10    | Maximum residual during dose-fitting, as a fraction of maximum |
+| %%--%%dosefit_verbose | INT   | 6       | Verbosity in log file (0..8) |
+
+== IMOD ==
+
+^ Flag                  ^ Type  ^ Default             ^ Description ^
+| %%--%%imod_dir        | ANY   | /usr/local/IMOD/bin | IMOD executable directory |
+| %%--%%do_etomo        | BOOL  | false               | Flag to reconstruct using eTomo |
+| %%--%%batch_directive | ANY   | batchDirective.adoc | [[computers:etomo#batch_directive|IMOD batch directive file]] |
+
+== Ruotnocon ==
+
+^ Flag               ^ Type  ^ Default ^ Description ^
+| %%--%%do_ruotnocon | BOOL  | false | Flag to remove contours |
+| %%--%%ruotnocon_sd | FLOAT | 3.0   | Cutoff in units of sigma for residual |
+
+== AreTomo ==
+
+^ Flag              ^ Type  ^ Default ^ Description ^
+| %%--%%aretomo_exe | ANY   | /home/rubsak-admin/local/aretomo/1.2.5/AreTomo_1.2.5_Cuda112_08-01-2022 | AreTomo executable |
+| %%--%%bin         | INT   | 8       | Binning factor for reconstruction |
+| %%--%%vol_zdim    | INT   | 1600    | z-dimension for volume |
+| %%--%%rec_zdim    | INT   | 1000    | z-dimension for reconstruction |
+| %%--%%dark_tol    | FLOAT | 0.7     | Tolerance for dark images (0.0-1.0) |
+| %%--%%tilt_cor    | INT   | 1       | Tilt-correction flag (1: yes, 0: no) |
+| %%--%%bp_method   | INT   | 1       | Reconstruction method (1: weighted backprojection, 0: SART) |
+| %%--%%tilt_axis   | FLOAT | 86.0    | Estimate for tilt-axis direction, degrees |
+| %%--%%flip_vol    | INT   | 1       | Flag to flip coordinates axes (1: yes, 0: no) |
+| %%--%%transfile   | INT   | 1       | Flag to generate IMOD XF files (1: yes, 0: no) |
+| %%--%%are_patches | ANY   | 0 0     | Number of patches in x & y (delimited by spaces) |
+| %%--%%duration    | ANY   | 30m     | Maximum duration (AreTomo sometimes hangs) |
+
+----
+
+===== SNARTomoFrameCalc =====
+
+I have written a script called SNARTomoFrameCalc which generates the frames file. It requires two general pieces of information (along with some other parameters):
+
+  - the electron dose
+  - the number of frames
+
+There are a few ways of getting this information, and I tried to allow several paths to get there.
+
+=== Dose ===
+
+The dose can be given either per micrograph (''%%--%%dose_per_img'') or the total for the tilt series (''%%--%%dose_per_ts''). If the latter, then you need to provide an MDOC file which shows how many micrographs there are per tilt series (''%%--%%mdoc_file'').
+
+=== Number of Frames ===
+
+The number of frames can be provided from one of three places:
+
+  - from the command line (''%%--%%num_frames'')
+  - an MDOC file (''%%--%%mdoc_file'')
+  - an EER file (''%%--%%eer_file'')
+
+=== Other ===
+
+The other free parameter control how many EER frames to combine into one post-MotionCor frame (''%%--%%dose_per_combined''). The default is 0.15 electrons per square Angstrom.
+
+==== FrameCalc: Examples ====
+
+=== Dose per micrograph ===
+
+''snartomo-framecalc **%%--%%dose_per_img 3.24** %%--%%mdoc_file TS/lam_ts_001.mrc.mdoc''
+
+=== Dose per tilt series ===
+
+''snartomo-framecalc **%%--%%dose_per_ts 133** %%--%%mdoc_file TS/lam_ts_001.mrc.mdoc''
+
+=== Number of frames provided directly ===
+
+''snartomo-framecalc %%--%%dose_per_img 3.24 **%%--%%num_frames 448**''
+
+=== Number of frames provided by MDOC ===
+
+''snartomo-framecalc %%--%%dose_per_img 3.24 **%%--%%mdoc_file TS/lam_ts_001.mrc.mdoc**''
+
+=== Number of frames provided by EER file ===
+
+''snartomo-framecalc %%--%%dose_per_img 3.24 **%%--%%eer_file TS/pace_101_280_-51.0_Apr21.eer**''
+
+A command line can be generated with Tianming's web GUI: [[https://rubenlab.github.io/snartomo-gui/#/framecalc]]
+==== FrameCalc: Settings ====
+
+^ Flag                    ^ Type  ^ Default             ^ Description ^
+| %%--%%dose_per_img      | FLOAT | -1                  | Dose per image, electrons per square Angstrom |
+| %%--%%dose_per_ts       | FLOAT | -1                  | Dose per tilt series, electrons per square Angstrom (requires MDOC file) |
+| %%--%%mdoc_file         | ANY   | None                | MDOC file, required if dose provided per tilt series or if EER example not provided |
+| %%--%%dose_per_combined | FLOAT | 0.15                | Dose per combined MotionCor frame, electrons per square Angstrom |
+| %%--%%eer_file          | ANY   | None                | Example EER file, required if neither MDOC file nor number of frames provided |
+| %%--%%num_frames        | INT   | -1                  | Number of frames per EER movie |
+| %%--%%frame_file        | ANY   | motioncor-frame.txt | Output MotionCor2 frame file |
+| %%--%%verbosity         | INT   | 2                   | Verbosity level (0..3) |
+
+----
+
+===== SNARTomoClassic =====
+
+SNARTomoClassic is the non-PACE version of SNARTomo. Since the images are collected at a lower rate, a single GPU is sufficient to keep up.
+
+==== Classic: Quick Start ====
+
+An example of usage is:
+
+''snartomo-classic %%--%%eer_dir //frames// %%--%%gain_file //gain_reference// %%--%%frame_file //motioncor_frame_file// %%--%%mdoc_file=//MDOC_file// %%--%%outdir //output_directory// &''
+
+More [[computers:snartomo#usage|detailed usage will be described below]].
+
+==== Classic: Requirements ====
+
+The following requirement is specific to SNARTomoClassic.  This is in addition to the requirements of a gain file and a frame file. Also it needs to know the pixel size, either from an MDOC file or with the ''%%--%%apix'' flag.
+
+=== Filenames ===
+
+SNARTomo expects EER filenames with the following structure:
+
+''arbitraryTiltSeriesName_tiltSeriesIndex_angle_date.eer''
+
+  * ''arbitraryTiltSeriesName''
+    * It must be the same for each micrograph in the tilt series.
+    * Each tomogram will be written to a subdirectory with this name (see Outputs section below)
+    * This is the only part of the filename that can have underscores other than those shown in the template above.
+  * ''tiltSeriesIndex'' -- Each image in the tilt series is expected to have a unique (integer) index number.
+  * ''angle'' -- SNARTomo will use that value as the tilt angle when computing the 3D reconstruction.
+  * ''date'' -- This string can be anything, not necessarily the date.
+  * ''eer'' -- SNARTomo is hardwired to look for EER files.
+
+----
+
+==== Classic: Getting started ====
+
+SNARTomo runs on our on-the-fly server (codenamed "Lorelei"). To log in to the guest account:
+
+''ssh rubsak-guest@10.143.192.4''
+
+SerialEM under our default settings will write data to ''/mnt/f4server/TemScripting/EF-Falcon/''
+
+That account on that machine is set up to run SNARTomo without any special setup. The full path of SNARTomo is ''/home/rubsak-admin/bin/snartomo-classic'', but the full path is not required, since that directory is in the default [[computers:bash:profile#path|$PATH]].
+
+Most settings have a default value (everything except the gain reference), so in principle, you could simply type ''snartomo-classic %%--%%gain_file //gain_reference//'' without any further options specified.  This is not recommended. Instead, I recommend a "dry run", as described below. 
+
+Even better, enter ''snartomo-classic %%--%%help'' (or ''snartomo-classic -h'') to see the full list of settings.  
+[[computers:snartomo#settings1|More information about the specific options]] can be found below.
+
+==== Classic: Dry run ====
+
+I **__//strongly//__** recommend performing a dry run, with the ''%%--%%testing'' option:
+
+''snartomo-classic %%--%%eer_dir //frames// %%--%%gain_file //gain_reference// %%--%%frame_file //motioncor_frame_file// %%--%%mdoc_file=//MDOC_file// %%--%%outdir //output_directory// **%%--%%testing**''
+
+The information written to the screen before SNARTomo starts looking for individual files includes summaries of how to use SNARTomo, and the settings used. Also note the //Validation// section. If required inputs are missing, they will be noted here. Some sanity checks will be performed here, to make sure your parameters are sensible.
+
+If you are still collecting data, SNARTomo will continue to look for new files, and will not stop on its own. Enter ''ctrl-c'' to exit from a dry run.
+
+If the dry run produces too much screen output, a useful parameter to change is ''%%--%%verbosity''. The default value is 4. A verbosity of 6 will print the full command lines for each operation. A verbosity of 3 will print a summary for each tomogram. A verbosity of 2 will show notable warnings. For example:
+
+''snartomo-classic %%--%%eer_dir //frames// %%--%%gain_file //gain_reference// %%--%%frame_file //motioncor_frame_file// %%--%%mdoc_file=//MDOC_file// %%--%%outdir //output_directory// %%--%%testing **%%--%%verbosity=3**''
+
+In testing mode, I recommend a verbosity level of 3 or (for big data sets) 2.
+
+==== MDOC input ====
+
+As of 2022 March 14, the pixel size is a required parameter. Previously, we specified the pixel size with the ''%%--%%apix'' command-line option. You can instead provide an example SerialEM MDOC file, in which case SNARTomo will extract the pixel size (and other information) from there.
+
+''snartomo-classic %%--%%eer_dir //frames// %%--%%gain_file //gain_reference// %%--%%frame_file //motioncor_frame_file// **%%--%%mdoc_file=//MDOC_file//** %%--%%outdir //output_directory// %%--%%testing %%--%%verbosity=3''
+
+In addition to the pixel size, SNARTomo will check the defocus values and the number of frames in each micrograph. If you got outside of the defocus range (which CTFFINFD4 will use), it will print a warning. If you go outside of the number of frames, there may be something weird going on with your data collection. //PAY ATTENTION TO THE WARNINGS!!//
+
+I will probably add other sanity checks in the future. I recommend using an MDOC file instead of supplying only the pixel size, and have updated the examples on this page accordingly.
+
+==== Execute! ====
+
+Once you are satisfied with the results of the dry run, remove the ''%%--%%testing'' flag. A typical command to start a run might look like:
+
+''snartomo-classic %%--%%eer_dir //frames// %%--%%gain_file //gain_reference// %%--%%frame_file //motioncor_frame_file// %%--%%mdoc_file=//MDOC_file// %%--%%outdir //output_directory// &''
+
+A log file -- by default ''log-snartomo.txt'' and overridden by ''%%--%%log_file'' -- will contain everything printed to the screen. If something goes wrong, the log file will be among the first things that we ask for.
+
+You might want to use [[computers:tmux|tmux]] to work elsewhere on the on-the-fly machine. If you would like to exit the session while SNARTomo is still running, you might want to start a [[computers:screen|screen]] session. Or you can simply leave that console open. I recommend adding an ampersand (''&'') at the end of the command; SNARTomoClassic seems to work more reliably after you've detached a screen session.
+
+----
+
+==== How to stop ====
+
+SNARTomo would be content to wait for new data forever. There are two ways for SNARTomo to exit automatically:
+
+  - a dummy file
+  - a predetermined time limit
+
+//Dummy file//: After your data collection has finished, create a dummy file in your EER directory that breaks [[computers:snartomo#filenames|the file-naming convention above]], such as ''done.eer''. (SNARTomo will also recognize such a file in testing mode. An example command to create a dummy file would be
+
+  touch frames/done.eer
+
+//Time limit//: Alternatively, SNARTomo will stop looking for files after a predetermined limit, set by the command-line option ''%%--%%max_minutes''. The default is 600 minutes, i.e., 10 hours.
+
+//NOTE:// The last 3D reconstruction will not be computed until SNARTomo thinks that data-collection has ended.
+
+----
+
+==== Troubleshooting ====
+
+//UNDER CONSTRUCTION//
+
+  * **General difficulty** -- Perform a [[computers:snartomo#dry_run1|dry run]], and pay close attention to the errors and warnings.
+  * **Program finds only one tilt series or one micrograph** -- make sure your filenames follow the [[computers:snartomo#filenames|standard convention]]
+
+----
+
+==== Classic: Settings ====
+
+For the most current settings, enter:
+
+  snartomo-classic --help
+
+You can alternatively enter ''snartomo-classic -h''
+
+Any of these values can be overridden on the command with the use of the appropriate flag, using the form:
+
+  snartomo-classic --flag_to-override=your_new value
+
+The ''='' is optional, and can be replaced by one or more spaces.
+
+Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/general-scripts-public/-/blob/master/bash/snippets/argumentparser/argumentparser_dynamic.sh|Markus Stabrin's argumentparser_dynamic.sh]].
+
+== Required ==
+^ Flag              ^ Type  ^ Default ^ Description ^
+| %%--%%gain_file   | FILE  | None    | Input gain file |
+
+== Global ==
+
+^ Flag              ^ Type  ^ Default                            ^ Description ^
+| %%--%%eer_dir     | DIR   | frames                             | Input EER directory |
+| %%--%%frame_file  | ANY   | motioncor-frame.txt                | Input MotionCor2 frame file |
+| %%--%%mdoc_file   | ANY   | None                               | Input example MDOC file |
+| %%--%%log_file    | ANY   | log-snartomo.txt                   | Output log file |
+| %%--%%outdir      | ANY   | SNARTomo                           | Output directory |
+| %%--%%cmd_file    | ANY   | commands.txt                       | Commands log file, in //outdir// |
+| %%--%%settings    | ANY   | settings.txt                       | Settings file, in //outdir// |
+| %%--%%verbosity   | INT   | 4 (3 or 2 recommended for testing) | Verbosity level (0..9) |
+| %%--%%testing     | BOOL  | false                              | Testing mode |
+| %%--%%overwrite   | BOOL  | false                              | Overwrite output directory (only if no EERs) |
+| %%--%%max_minutes | INT   | 600                                | Maximum run time, minutes |
+| %%--%%wait        | INT   | 4                                  | Interval to check for new micrographs, seconds |
+| %%--%%apix        | FLOAT | -1.0                               | Pixel size, Å/px |
+| %%--%%kv          | FLOAT | 300.0                              | Voltage, kV |
+| %%--%%gpus        | ANY   | 0                                  | GPUs to use (space-delimited and in quotes if more than one) |
+
+== MotionCor2 ==
+
+^ Flag                ^ Type  ^ Default ^ Description ^
+| %%--%%motioncor_exe | ANY   | ~/rubsak-admin/local/motioncor/MotionCor2 | MotionCor2 executable |
+| %%--%%mcor_patches  | ANY   | '0 0'   | Number of patches in x y, delimited by spaces and in quotes |
+| %%--%%reffrm        | INT   | 1       | Reference frame (0: first, 1: middle) |
+| %%--%%do_splitsum   | BOOL  | False   | Split frames into half-sets |
+| %%--%%split_sum     | INT   | 0       | (Deprecated) Split frames into half-sets (0: no, 1: yes) |
+| %%--%%do_outstack   | BOOL  | False   | Write aligned stacks |
+| %%--%%min_frames    | INT   | 400     | Minimum number of EER frames before warning |
+| %%--%%max_frames    | INT   | 1200    | Maximum number of EER frames before warning |
+
+== CTFFIND4 ==
+
+^ Flag              ^ Type  ^ Default                                  ^ Description ^
+| %%--%%ctffind_dir | ANY   | /home/rubsak-admin/local/ctffind/4.1.14/bin | CTFFIND executable directory |
+| %%--%%cs          | FLOAT | 2.7                                      | Spherical aberration constant |
+| %%--%%ac          | FLOAT | 0.07                                     | Amplitude contrast |
+| %%--%%box         | INT   | 512                                      | Tile size for power-spectrum calculation |
+| %%--%%box         | INT   | 512                                      | Tile size for power-spectrum calculation |
+| %%--%%res_lo      | FLOAT | 30.0                                     | Low-resolution limit for CTF fitting, Å |
+| %%--%%res_hi      | FLOAT | 9.0                                      | High-resolution limit for CTF fitting, Å |
+| %%--%%df_lo       | FLOAT | 30000.0                                  | Minimum defocus value, Å |
+| %%--%%df_hi       | FLOAT | 70000.0                                  | Maximum defocus value, Å |
+| %%--%%ast_step    | FLOAT | 100.0                                    | Astigmatism search step during fitting, Å |
+
+== JANNI ==
+
+^ Flag              ^ Type  ^ Default ^ Description ^
+| %%--%%do_janni      | BOOL | false     | Flag to denoise using JANNI|
+| %%--%%janni_env     | ANY  | janni_cpu | Conda environment |
+| %%--%%janni_exe     | ANY  | /home/rubsak-admin/local/miniconda3/4.10.3/envs/janni/bin/janni_denoise.py | JANNI executable |
+| %%--%%janni_model   | ANY  | /home/rubsak-admin/local/janni/gmodel_janni_20190703.h5 | JANNI model |
+| %%--%%janni_batch   | INT  | 24        | Number of patches predicted in parallel |
+| %%--%%janni_overlap | INT  | 4         | Overlap between patches, pixels |
+
+== Topaz ==
+
+^ Flag              ^ Type  ^ Default ^ Description ^
+| %%--%%do_topaz    | BOOL  | false                                                           | Flag to denoise |
+| %%--%%topaz_exe   | ANY   | /home/rubsak-admin/local/miniconda3/4.10.3/envs/topaz/bin/topaz | Topaz executable |
+| %%--%%topaz_patch | INT   | 2048                                                            | Patch size |
+| %%--%%topaz_env   | ANY   | topaz                                                           | Conda environment |
+
+== IMOD ==
+
+^ Flag                  ^ Type  ^ Default             ^ Description ^
+| %%--%%imod_dir        | ANY   | /usr/local/IMOD/bin | IMOD executable directory |
+| %%--%%do_etomo        | BOOL  | false               | Flag to reconstruct using eTomo |
+| %%--%%batch_directive | ANY   | batchDirective.adoc | [[computers:etomo#batch_directive|IMOD batch directive file]] |
+
+== Ruotnocon ==
+
+^ Flag               ^ Type  ^ Default ^ Description ^
+| %%--%%do_ruotnocon | BOOL  | false | Flag to remove contours |
+| %%--%%ruotnocon_sd | FLOAT | 3.0   | Cutoff in units of sigma for residual |
+
+== AreTomo ==
+
+^ Flag              ^ Type  ^ Default               ^ Description ^
+| %%--%%aretomo_exe | ANY   | /home/rubsak-admin/local/aretomo/1.2.5/AreTomo_1.2.5_Cuda112_08-01-2022 | AreTomo executable |
+| %%--%%bin         | INT   | 8       | Binning factor for reconstruction |
+| %%--%%vol_zdim    | INT   | 1600    | z-dimension for volume |
+| %%--%%rec_zdim    | INT   | 1000    | z-dimension for reconstruction |
+| %%--%%dark_tol    | FLOAT | 0.7     | Tolerance for dark images (0.0-1.0) |
+| %%--%%tilt_cor    | INT   | 1       | Tilt-correction flag (1: yes, 0: no) |
+| %%--%%bp_method   | INT   | 1       | Reconstruction method (1: weighted backprojection, 0: SART) |
+| %%--%%tilt_axis   | FLOAT | 86.0    | Estimate for tilt-axis direction, degrees |
+| %%--%%flip_vol    | INT   | 1       | Flag to flip coordinates axes (1: yes, 0: no) |
+| %%--%%transfile   | INT   | 1       | Flag to generate IMOD XF files (1: yes, 0: no) |
+| %%--%%are_patches | ANY   | 0 0     | Number of patches in x & y (delimited by spaces) |
+| %%--%%duration    | ANY   | 30m     | Maximum duration (AreTomo sometimes hangs) |
+
+----
+
+===== Parameters =====
+
+Unless noted, the following options are available with both SNARTomoPACE and SNARTomoClassic.
+
+==== 3D reconstruction ====
+
+=== AreTomo ===
+
+AreTomo is currently the default, used if you don't have an eTomo batch directive file (see below).
+
+Starting with AreTomo 1.2, the program now removes dark images by default, with a parameter called "DarkTol". This parameter (default: 0.7) can be changed with the SNARTomo flag ''%%--%%dark_tol''.
+
+Another important parameter is the number of patches. During alignment, AreTomo can optionally divide the micrograph into patches. This parameter is set using the flag ''%%--%%are_patches''. The default is ''"0 0"''. To use a 5x5 array of patches, for example, add ''%%--%%are_patches "5 5"''. (The quotes around "5 5" are required.) The alignment will be better, but the cost is speed. Without patches, AreTomo takes <2 minutes, whereas with a 5x5 array, AreTomo takes ~30 minutes.
+
+=== eTomo ===
+
+This option is for people who prefer the reconstruction from IMOD's eTomo, and/or would like to refine the reconstruction later on using eTomo.
+
+Currently, an extra input is required: a "batch directive" file, containing the various settings that you wish to use, explained in further detail on [[computers:etomo#batch_directive|the eTomo wiki page]].
+
+There are two additional parameters required: ''%%--%%do_etomo %%--%%batch_directive //batch_directive.adoc//''
+
+If you provide a batch directive but not the ''%%--%%do_etomo'' flag, SNARTomo will complain, but will still use it.
+
+//NOTE//: Users are responsible for making sure their batch directive files are consistent with their data. Currently, only the pixel size is confirmed.
+
+Someday, we may provide a default batch directive file, but for now, it is a required input.
+
+----
+
+==== Denoising ====
+
+//NOTE//: Both JANNI and Topaz have been crashing the pre-processing server's GPUs (both in and outside of SNARTomo), so at the moment, we have limited denoising to the CPU, which takes longer (2-3 seconds per micrograph on the GPU, vs. 17-18 seconds on the CPU).
+
+[[http://sphire.mpg.de/wiki/doku.php?id=janni|JANNI]] and [[https://github.com/tbepler/topaz|Topaz]] are two software packages for denoising. 
+
+=== JANNI ===
+
+To perform denoising in SNARTomo using JANNI, add the ''%%--%%do_janni'' flag.
+
+To see the full set of parameters, add the ''%%--help%%'' flag, or check the [[computers:snartomo#web_interface|SNARTomo web interface]].
+
+SNARTomo checks whether the JANNI executable is available (that is, whether it is in your $PATH). If it isn't in your $PATH, SNARTomo tries to load the JANNI conda environment. 
+
+=== Topaz ===
+
+For on-the-fly processing, denoising in 2D is currently the only feasible option. Denoising in 3D would be too slow.
+
+To perform denoising in SNARTomo using Topaz, add the ''%%--%%do_topaz'' flag.
+
+One notable parameter is the ''%%--%%topaz_patch'' flag. If not specified, the entire micrograph would be denoised all at once. Even with our 11GB video cards, Topaz complains, so this parameter is set to 2048 by default.
+
+To see the full set of parameters, add the ''%%--help%%'' flag, or check the [[computers:snartomo#web_interface|SNARTomo web interface]].
+
+SNARTomo checks whether the Topaz executable is available (that is, whether it is in your $PATH). If it isn't in your $PATH, SNARTomo tries to load the Topaz conda environment. 
+
+----
+
+==== Dose-fitting ====
+
+This functionality is only available for the PACE version of SNARTomo at the moment.
+
+{{ :computers:lam_ts_001_dose_fit.png?400 | Dose-fitting plot }}
+
+See [[computers:snartomo#tomo|the Outputs section]] below for the color code.
+
+The strategy is adapted from Felix's idea.  It consists of three steps:
+
+  - Fits the dose rates to a cosine curve (implemented in Python by Tat)
+  - Removes the points below a threshold dose rate and re-fits
+  - Removes the points exceeding a threshold residual
+
+Since the dose can vary considerably, the thresholds are given as a fraction of the maximum dose rate.
+
+  * ''%%--%%dosefit_min'' -- minimum dose rate allowed (default: 0.10 * maximum dose rate)
+  * ''%%--%%dosefit_resid'' -- maximum residual (default: 0.10 * maximum dose rate)
+
+----
+
+==== Contour-removal ====
+
+For eTomo reconstructions, the routine for removing bad contours is called "Ruotnocon" (reverse of "no contour"). Contours are removed on the basis of high residuals. The following is an extreme example:
+
+{{ :computers:contours-1-before-after.png?600 | Before and after }}
+
+Ruotnocon is controlled with the following parameters:
+
+  * ''%%--%%do_ruotnocon'' -- True or false (default: false)
+  * ''%%--%%ruotnocon_sd'' -- Number of standard deviations for residuals, beyond which contours will be removed (default: 3)
+
+See the [[computers:snartomo#tomo|Outputs -> Tomo]] section below for an example of the residual plot.
+
+----
+
+===== Outputs =====
+
+By directory...
+
+==== Run directory ====
+
+  * ''log-snartomo.txt'' -- specific for SNARTomoClassic
+    * contains all screen output (except in the case of ''%%--%%testing'' or ''%%--%%verbosity=0'')
+    * can be overridden by ''%%--%%log_file''
+
+==== Top-level ====
+
+  * ''commands.txt''
+    * contains the command line(s) that were used for runs sent to this output directory
+    * If multiple run specified the same output directory, the command lines will be appended.
+    * useful for bookkeeping
+  * ''settings.txt''
+    * contains settings -- both user-specified and default -- for last run
+    * also repeated at the top of the log file
+  * ''//gain_reference.mrc//'' -- if input gain reference wasn't in MRC format, the MRC version will be here
+
+==== Logs ====
+
+Specific for SNARTomoPACE
+
+  * ''snartomo.txt'' -- overall summary
+  * ''files.txt'' -- file events: detection, MotionCor2, CTFFIND4, etc.
+  * ''motioncor2.txt'' -- MotionCor2 screen output
+  * ''ctffind4.txt'' -- CTFIND4 screen output
+  * ''recon.txt'' -- Reconstruction (eTomo, AreTomo, etc.)
+  * ''log-gpu.txt'' -- log of GPU memory usage
+  * ''plot-gpu.gnu'' -- plot above with ''gnuplot --persist //<logs_directory>///plot-gpu.gnu''
+  * ''log-mem.txt'' -- log of memory usage
+  * ''plot-mem.gnu'' -- plot above with ''gnuplot --persist //<logs_directory>///plot-mem.gnu''
+
+==== 1-EER ====
+
+This directory will be empty with SNARTomoPACE
+
+  * ''*.eer''
+    * EER files will be moved here.
+    * Moving the files was the easiest way to keep track of which files have been processed already.
+  * ''*.mdoc'' -- Associated MDOC files, if present in the input directory, will be moved here also.
+
+==== 2-MotionCor2 ====
+
+  * ''*_mic.mrc'' -- Non-dose-weighted motion-corrected micrographs
+  * ''Logs/*mic.out'' -- screen output from MotionCor2
+  * ''Logs/*Full.log'' -- shift parameters for each frame
+  * ''Logs/*Tiff.log'' -- list of micrographs processed (will be a single micrograph in on-the-fly mode)
+
+==== 3-CTFFIND4 ====
+
+  * ''SUMMARY.CTF''
+    * summary of CTF fits for all micrographs -- extracted from ''*_ctf.txt'' files
+    * 0: micrograph name
+    * 1: micrograph number (1 in on-the-fly mode)
+    * 2: defocus along minor axis
+    * 3: defocus along major axis
+    * 4: angle of astigmatism (azimuth)
+    * 5: phase shift (not used for us)
+    * 6: correlation value
+    * 7: estimated resolution of fitting
+  * ''*_ctf.txt'' -- fitting summary for each micrograph
+  * ''*_ctf.mrc'' -- power spectra, experimental and fitted
+  * ''*_ctf.out'' -- screen output from CTFFIND4
+  * ''*_ctf_avrot.pdf'' -- 1D profiles, plotted, of experimental and fitted power spectra
+  * ''*_ctf_avrot.txt'' -- 1D profiles, as text
+
+==== 4-Denoised ====
+
+  * ''*_mic.mrc'' -- Denoised, non-dose-weighted motion-corrected micrographs
+
+==== 5-Tomo ====
+
+Each tilt series will generate its own subdirectory. The outputs will different depending on whether you computed the reconstruction using AreTomo (the default) or IMOD (using the ''%%--%%do_etomo'' flag).
+
+=== Central sections ===
+
+In the **Images/Thumbnails** subdirectory, a central section will be saved in JPG format for each reconstruction. To view them directly on the pre-processing server, refer to [[computers:pre-processing-gui|the Remote desktop login wiki]]. A nice image-viewer there is called ''geeqie''.
+
+{{ :computers:snartomo-slices.png?direct&400 | JPEG thumbnail }}
+
+=== Dose-fitting ===
+
+This functionality is only available for the PACE version of SNARTomo at the moment.
+
+In the **Images/Dosefit** subdirectory, the results of dose-fitting are plotted.
+
+{{ :computers:lam_ts_001_dose_fit.png?400 | Dose-fitting plot }}
+
+Color code:
+
+  - green: points passing minimum and residual criteria
+  - orange: points passing minimum criterion but not residual criteion
+  - blue: points below minimum threshold
+
+See the "Parameters" section above to see how to adjust these threshold parameters.
+
+To view the plots directly on the pre-processing server, refer to [[computers:pre-processing-gui|the Remote desktop login wiki]]. A nice image-viewer there is called ''geeqie''.
+
+=== Contour-removal  ===
+
+A plot of the sorted residuals can be found in **Images/Contours**:
+
+{{ :computers:contours-2-plot.png?400 | Residual plot }}
+
+The horizontal line represents the cutoff.
+
+=== AreTomo ===
+
+  * ''*.rawtlt'' -- tilt angles, sorted from lowest (most negative) to highest
+  * ''*.imod.txt'' -- list of micrographs -- needed by IMOD
+  * ''*_newstack.mrc'' -- tilt-series micrographs, ordered from lowest angle (most negative) to highest
+  * ''*_newstack.log'' -- output from IMOD's newstack
+  * ''*_newstack.aln'' -- alignment parameters 
+  * ''*_newstack.xf'' -- other (??) parameters
+  * ''*_aretomo.mrc'' -- tomographic reconstruction
+  * ''*_aretomo.log'' -- screen output from AreTomo 
+
+=== IMOD ===
+
+//UNDER CONSTRUCTION//
+
+

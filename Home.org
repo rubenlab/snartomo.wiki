@@ -214,13 +214,13 @@ In both live and batch modes, there will be text written continuously to the scr
 
 For the most current settings, enter:
 
-  snartomo-pace --help
+=snartomo-pace --help=
 
 You can alternatively enter =snartomo-pace -h=
 
 Any of these parameters can be overridden on the command with the use of the appropriate flag, using the form:
 
-  snartomo-pace --flag_to-override=your_new value
+=snartomo-pace --flag_to-override=your_new_value=
 
 The "=" is optional, and can be replaced by one or more spaces.
 
@@ -359,25 +359,27 @@ The other free parameter control how many EER frames to combine into one post-Mo
 
 *** FrameCalc: Examples
 
+*Number of frames provided by EER file* /(RECOMMENDED)/
+
+=snartomo-framecalc --dose_per_img 3.24 --eer_file TS/pace_101_280_-51.0_Apr21.eer=
+
+*Number of frames provided directly* /(ALSO RECOMMENDED)/
+
+=snartomo-framecalc --dose_per_img 3.24 --num_frames 448=
+
+*Number of frames provided by MDOC* /(NOT RECOMMENDED)/
+
+=snartomo-framecalc --dose_per_img 3.24 --mdoc_file TS/lam_ts_001.mrc.mdoc=
+
+The number of frames in the MDOC file may be subject to settings in SerialEM, so better to use an EER file directly.
+
 *Dose per micrograph*
 
-=snartomo-framecalc *--dose_per_img 3.24* --mdoc_file TS/lam_ts_001.mrc.mdoc=
+=snartomo-framecalc --dose_per_img 3.24 --eer_file TS/pace_101_280_-51.0_Apr21.eer=
 
 *Dose per tilt series*
 
-=snartomo-framecalc *--dose_per_ts 133* --mdoc_file TS/lam_ts_001.mrc.mdoc=
-
-*Number of frames provided directly*
-
-=snartomo-framecalc --dose_per_img 3.24 *--num_frames 448*=
-
-*Number of frames provided by MDOC*
-
-=snartomo-framecalc --dose_per_img 3.24 *--mdoc_file TS/lam_ts_001.mrc.mdoc*=
-
-*Number of frames provided by EER file*
-
-=snartomo-framecalc --dose_per_img 3.24 *--eer_file TS/pace_101_280_-51.0_Apr21.eer*=
+=snartomo-framecalc --dose_per_ts 133 --eer_file TS/pace_101_280_-51.0_Apr21.eer=
 
 A command line can be generated with Tianming's web GUI: [[https://rubenlab.github.io/snartomo-gui/#/framecalc]]
 

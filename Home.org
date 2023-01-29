@@ -262,16 +262,16 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 
 *MotionCor2*
 
-| Flag              | Type  | Default | Description |
-|-------------------+-------+---------+-------------|
-| =--motioncor_exe= | ANY   | set in snartomo.bashrc | MotionCor2 executable | 
-| =--mcor_patches=  | ANY   | '0 0'   | Number of patches in x y, delimited by spaces and in quotes |
-| =--reffrm=        | INT   | 1       | Reference frame (0: first, 1: middle) |
-| =--do_splitsum=   | BOOL  | False   | Split frames into half-sets |
-| =--split_sum=     | INT   | 0       | (DEPRECATED) Split frames into half-sets (0: no, 1: yes) |
-| =--do_outstack=   | BOOL  | False   | Write aligned stacks |
-| =--min_frames=    | INT   | 400     | Minimum number of EER frames before warning |
-| =--max_frames=    | INT   | 1200    | Maximum number of EER frames before warning |
+| Flag                | Type  | Default | Description |
+|---------------------+-------+---------+-------------|
+| =--motioncor_exe=   | ANY   | set in snartomo.bashrc | MotionCor2 executable | 
+| =--mcor_patches=    | ANY   | '0 0'   | Number of patches in x y, delimited by spaces and in quotes |
+| =--reffrm=          | INT   | 1       | Reference frame (0: first, 1: middle) |
+| =--do_splitsum=     | BOOL  | False   | Split frames into half-sets |
+| =--split_sum=       | INT   | 0       | (DEPRECATED) Split frames into half-sets (0: no, 1: yes) |
+| =--do_outstack=     | BOOL  | False   | Write aligned stacks |
+| =--min_frames=      | INT   | 400     | Minimum number of EER frames before warning |
+| =--max_frames=      | INT   | 1200    | Maximum number of EER frames before warning |
 
 *CTFFIND4*
 

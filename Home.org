@@ -31,11 +31,11 @@ Now on GitHub: [[https://github.com/rubenlab/snartomo]]
 
 ** Installation
 
-1. Create conda environment
+A. Create conda environment
 
 =conda create --name snartomo python=3.7 matplotlib scipy --yes=
 
-2. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. 
+B. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. 
 
 #+BEGIN_EXAMPLE
 #!/bin/bash
@@ -70,7 +70,7 @@ else
 fi
 #+END_EXAMPLE
 
-3. Source this newly-created file with: 
+C. Source this newly-created file with: 
 
 =source snartomo.bashrc=
 

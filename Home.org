@@ -248,7 +248,6 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 | =--overwrite=      | BOOL  | false                | Overwrite output directory (only if no EERs) |
 | =--max_minutes=    | INT   | 100                  | Maximum run time, minutes |
 | =--verbosity=      | INT   | 5                    | Verbosity level (0..9) |
-| =--wait=           | INT   | 2                    | Interval to check for new micrographs, seconds |
 | =--kv=             | FLOAT | 300.0                | Voltage, kV |
 
 *Advanced*

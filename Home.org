@@ -239,28 +239,37 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 |--------------------+-------+----------------------+-------------|
 | =--eer_dir=        | DIR   | frames               | Input EER directory |
 | =--frame_file=     | ANY   | motioncor-frame.txt  | Input MotionCor2 frame file |
+| =--gpus=           | ANY   | "0 1"                | GPUs to use (space-delimited and in quotes if more than one) |
 | =--live=           | BOOL  | false                | On-the-fly mode |
-| =--last_tilt=      | FLOAT | None                 | Last tilt angle, degrees |
-| =--tilt_tolerance= | FLOAT | 0.2                  | Pixel size, Å/px |
+| =--last_tilt=      | FLOAT | None                 | Last tilt angle, degrees (required in live mode)|
 | =--outdir=         | ANY   | SNARTomo             | Output directory |
 | =--apix=           | FLOAT | -1.0                 | Pixel size, Å/px |
 | =--testing=        | BOOL  | false                | Testing mode |
-| =--slow=           | BOOL  | false                | In testing mode, simulates a delay in file creation |
 | =--overwrite=      | BOOL  | false                | Overwrite output directory (only if no EERs) |
 | =--max_minutes=    | INT   | 100                  | Maximum run time, minutes |
 | =--verbosity=      | INT   | 5                    | Verbosity level (0..9) |
 | =--wait=           | INT   | 2                    | Interval to check for new micrographs, seconds |
 | =--kv=             | FLOAT | 300.0                | Voltage, kV |
-| =--gpus=           | ANY   | "0 1 2"              | GPUs to use (space-delimited and in quotes if more than one) |
+
+*Advanced*
+
+| Flag               | Type  | Default              | Description |
+|--------------------+-------+----------------------+-------------|
+| =--tilt_tolerance= | FLOAT | 0.2                  | Pixel size, Å/px |
+| =--slow=           | BOOL  | false                | In testing mode, simulates a delay in file creation |
+| =--wait=           | INT   | 2                    | Interval to check for new micrographs, seconds |
+| =--ram_warn=       | FLOAT | 20.0                 | Free system memory (GB) before warning printed |
+| =--ram_kill=       | FLOAT | 10.0                 | Free system memory (GB) before exiting |
 
 *MotionCor2*
 
 | Flag              | Type  | Default | Description |
 |-------------------+-------+---------+-------------|
+| =--motioncor_exe= | ANY   | set in snartomo.bashrc | MotionCor2 executable | 
 | =--mcor_patches=  | ANY   | '0 0'   | Number of patches in x y, delimited by spaces and in quotes |
 | =--reffrm=        | INT   | 1       | Reference frame (0: first, 1: middle) |
 | =--do_splitsum=   | BOOL  | False   | Split frames into half-sets |
-| =--split_sum=     | INT   | 0       | (Deprecated) Split frames into half-sets (0: no, 1: yes) |
+| =--split_sum=     | INT   | 0       | (DEPRECATED) Split frames into half-sets (0: no, 1: yes) |
 | =--do_outstack=   | BOOL  | False   | Write aligned stacks |
 | =--min_frames=    | INT   | 400     | Minimum number of EER frames before warning |
 | =--max_frames=    | INT   | 1200    | Maximum number of EER frames before warning |
@@ -283,6 +292,8 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 | Flag              | Type | Default   | Description |
 |-------------------+------+-----------+-------------|
 | =--do_janni=      | BOOL | false     | Flag to denoise using JANNI|
+| =--janni_env=     | ANY  | defined in snartomo.bashrc | Conda environment | 
+| =--janni_model=   | ANY  | defined in snartomo.bashrc | JANNI "h5" model file | 
 | =--janni_batch=   | INT  | 24        | Number of patches predicted in parallel |
 | =--janni_overlap= | INT  | 4         | Overlap between patches, pixels |
 
@@ -292,6 +303,7 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 |-----------------+------+---------+-------------|
 | =--do_topaz=    | BOOL | false   | Flag to denoise using Topaz|
 | =--topaz_patch= | INT  | 2048    | Patch size |
+| =--topaz_env=   | ANY  | defined in snartomo.bashrc | Conda environment |
 
 *DoseDiscriminator*
 
@@ -307,6 +319,7 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 |---------------------+-------+---------------------+-------------|
 | =--do_etomo=        | BOOL  | false               | Flag to reconstruct using eTomo |
 | =--batch_directive= | ANY   | batchDirective.adoc | IMOD batch directive file |
+| =--imod_slots=      | INT   | 2                   | Maximum number of IMOD reconstructions to run concurrently |
 
 *Ruotnocon*
 
@@ -319,6 +332,7 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 
 | Flag            | Type  | Default | Description |
 |-----------------+-------+---------+-------------|
+| =--aretomo_exe= | ANY   | defined in snartomo.bashrc | AreTomo executable |
 | =--bin=         | INT   | 8       | Binning factor for reconstruction |
 | =--vol_zdim=    | INT   | 1600    | z-dimension for volume |
 | =--rec_zdim=    | INT   | 1000    | z-dimension for reconstruction |

@@ -120,53 +120,65 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 
 *Required*
 
-| Flag            | Type  | Default | Description |
-|-----------------+-------+---------+-------------|
-| =--gain_file=   | FILE  | None    | Input gain file |
+| Flag            | Type  | Default             | Description |
+|-----------------+-------+---------------------+-------------|
+| =--eer_dir=     | DIR   | frames              | Input EER directory |
+| =--gain_file=   | FILE  | None                | Input gain file |
+| =--frame_file=  | ANY   | motioncor-frame.txt | Input MotionCor2 frame file |
 
 *Global*
 
-| Flag            | Type  | Default                            | Description |
-|-----------------+-------+------------------------------------+-------------|
-| =--eer_dir=     | DIR   | frames                             | Input EER directory |
-| =--frame_file=  | ANY   | motioncor-frame.txt                | Input MotionCor2 frame file |
-| =--mdoc_file=   | ANY   | None                               | Input example MDOC file |
-| =--log_file=    | ANY   | log-snartomo.txt                   | Output log file |
-| =--outdir=      | ANY   | SNARTomo                           | Output directory |
-| =--cmd_file=    | ANY   | commands.txt                       | Commands log file, in /outdir/ |
-| =--settings=    | ANY   | settings.txt                       | Settings file, in /outdir/ |
-| =--verbosity=   | INT   | 4 (3 or 2 recommended for testing) | Verbosity level (0..9) |
-| =--testing=     | BOOL  | false                              | Testing mode |
-| =--overwrite=   | BOOL  | false                              | Overwrite output directory (only if no EERs) |
-| =--max_minutes= | INT   | 600                                | Maximum run time, minutes |
-| =--wait=        | INT   | 4                                  | Interval to check for new micrographs, seconds |
-| =--apix=        | FLOAT | -1.0                               | Pixel size, Å/px |
-| =--kv=          | FLOAT | 300.0                              | Voltage, kV |
-| =--gpus=        | ANY   | 0                                  | GPUs to use (space-delimited and in quotes if more than one) |
+| Flag               | Type  | Default                            | Description |
+|--------------------+-------+------------------------------------+-------------|
+| =--apix=           | FLOAT | -1.0                               | Pixel size, Å/px |
+| =--mdoc_file=      | ANY   | None                               | Input example MDOC file |
+| =--outdir=         | ANY   | SNARTomo                           | Output directory |
+| =--verbosity=      | INT   | 4 (3 or 2 recommended for testing) | Verbosity level (0..9) |
+| =--restore_movies= | BOOL  | false                              | Testing mode |
+| =--testing=        | BOOL  | false                              | Testing mode |
+| =--overwrite=      | BOOL  | false                              | Overwrite output directory (only if no EERs) |
+| =--log=            | ANY   | log-snartomo.txt                   | Output log file |
+| =--max_minutes=    | INT   | 600                                | Maximum run time, minutes |
+| =--kv=             | FLOAT | 300.0                              | Voltage, kV |
+| =--gpus=           | ANY   | 0                                  | GPUs to use (space-delimited and in quotes if more than one) |
+
+*Advanced*
+
+| Flag                | Type  | Default       | Description |
+|---------------------+-------+---------------+-------------|
+| =--search_interval= | INT   | 4             | Interval to check for new micrographs, seconds |
+| =--min_frames=      | INT   | 400           | Minimum number of EER frames before warning |
+| =--max_frames=      | INT   | 1200          | Maximum number of EER frames before warning |
+| =--eer_local=       | BOOL  | false         | Flag to copy EER files locally temporarily |
+| =--eer_latency=     | FLOAT | 7             | Maximum header read time (seconds) before micrograph is copied locally |
+| =--debug=           | BOOL  | false         | Flag for debugging |
 
 *MotionCor2*
 
-| Flag              | Type  | Default | Description |
-|-------------------+-------+---------+-------------|
-| =--mcor_patches=  | ANY   | '0 0'   | Number of patches in x y, delimited by spaces and in quotes |
-| =--reffrm=        | INT   | 1       | Reference frame (0: first, 1: middle) |
-| =--do_splitsum=   | BOOL  | False   | Split frames into half-sets |
-| =--split_sum=     | INT   | 0       | (Deprecated) Split frames into half-sets (0: no, 1: yes) |
-| =--do_outstack=   | BOOL  | False   | Write aligned stacks |
-| =--min_frames=    | INT   | 400     | Minimum number of EER frames before warning |
-| =--max_frames=    | INT   | 1200    | Maximum number of EER frames before warning |
+| Flag              | Type  | Default                | Description |
+|-------------------+-------+------------------------+-------------|
+| =--motioncor_exe= | ANY   | set in snartomo.bashrc | MotionCor2 executable |
+| =--do_dosewt=     | BOOL  | False                  | Flag to perform dose-weighting |
+| =--mcor_patches=  | ANY   | '0 0'                  | Number of patches in x y, delimited by spaces and in quotes |
+| =--do_outstack=   | BOOL  | False                  | Write aligned stacks |
+| =--do_splitsum=   | BOOL  | False                  | Split frames into half-sets |
+| =--split_sum=     | INT   | 0                      | (Deprecated) Split frames into half-sets (0: no, 1: yes) |
+| =--reffrm=        | INT   | 1                      | Reference frame (0: first, 1: middle) |
+| =--mc2_wait=      | FLOAT | 120.0                  | Maximum wait (seconds) for other user's MotionCor2_FreeGpus.txt file to be deleted |
 
 *CTFFIND4*
 
-| Flag            | Type  | Default | Description |
-|-----------------+-------+---------+-------------|
-| =--cs=          | FLOAT | 2.7     | Spherical aberration constant |
-| =--ac=          | FLOAT | 0.07    | Amplitude contrast |
-| =--box=         | INT   | 512     | Tile size for power-spectrum calculation |
-| =--res_lo=      | FLOAT | 30.0    | Low-resolution limit for CTF fitting, Å |
-| =--res_hi=      | FLOAT | 9.0     | High-resolution limit for CTF fitting, Å |
-| =--df_lo=       | FLOAT | 30000.0 | Minimum defocus value, Å |
-| =--df_hi=       | FLOAT | 70000.0 | Maximum defocus value, Å |
+| Flag            | Type  | Default                | Description |
+|-----------------+-------+------------------------+-------------|
+| =--ctffind_dir= | ANY   | set in snartomo.bashrc | MotionCor2 executable |
+| =--cs=          | FLOAT | 2.7                    | Spherical aberration constant |
+| =--ac=          | FLOAT | 0.07                   | Amplitude contrast |
+| =--box=         | INT   | 512                    | Tile size for power-spectrum calculation |
+| =--res_lo=      | FLOAT | 30.0                   | Low-resolution limit for CTF fitting, Å |
+| =--res_hi=      | FLOAT | 9.0                    | High-resolution limit for CTF fitting, Å |
+| =--df_lo=       | FLOAT | 30000.0                | Minimum defocus value, Å |
+| =--df_hi=       | FLOAT | 70000.0                | Maximum defocus value, Å |
+| =--df_step=     | FLOAT | 500.0                  | Defocus search step during fitting, Å |
 | =--ast_step=    | FLOAT | 100.0   | Astigmatism search step during fitting, Å |
 
 *JANNI*
@@ -174,47 +186,41 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 | Flag              | Type  | Default | Description |
 |-------------------+-------+---------+-------------|
 | =--do_janni=      | BOOL | false     | Flag to denoise using JANNI|
-| =--janni_env=     | ANY  | janni_cpu | Conda environment |
 | =--janni_batch=   | INT  | 24        | Number of patches predicted in parallel |
 | =--janni_overlap= | INT  | 4         | Overlap between patches, pixels |
 
 *Topaz*
 
-| Flag            | Type  | Default | Description |
-|-----------------+-------+---------+-------------|
-| =--do_topaz=    | BOOL  | false   | Flag to denoise |
-| =--topaz_patch= | INT   | 2048    | Patch size |
+| Flag            | Type  | Default                | Description |
+|-----------------+-------+------------------------+-------------|
+| =--topaz_env=   | ANY   | set in snartomo.bashrc | Topaz conda environment |
+| =--do_topaz=    | BOOL  | false                  | Flag to denoise |
+| =--topaz_patch= | INT   | 2048                   | Patch size |
 
 *IMOD*
 
-| Flag                | Type  | Default | Description |
-|---------------------+-------+---------+-------------|
-| =--do_etomo=        | BOOL  | false               | Flag to reconstruct using eTomo |
-| =--batch_directive= | ANY   | batchDirective.adoc | IMOD batch directive file |
-
-*Ruotnocon*
-
-| Flag            | Type  | Default | Description |
-|-----------------+-------+---------+-------------|
-| =--do_ruotnocon= | BOOL  | false | Flag to remove contours |
-| =--ruotnocon_sd= | FLOAT | 3.0   | Cutoff in units of sigma for residual |
+| Flag                | Type  | Default                | Description |
+|---------------------+-------+------------------------+-------------|
+| =--imod_dir=        | ANY   | set in snartomo.bashrc | IMOD executable directory |
+| =--do_etomo=        | BOOL  | false                  | Flag to reconstruct using eTomo |
+| =--batch_directive= | ANY   | batchDirective.adoc    | IMOD batch directive file |
 
 *AreTomo*
 
 | Flag            | Type  | Default | Description |
 |-----------------+-------+---------+-------------|
+| =--aretomo_exe= | ANY   | set in snartomo.bashrc | AreTomo executable |
 | =--bin=         | INT   | 8       | Binning factor for reconstruction |
 | =--vol_zdim=    | INT   | 1600    | z-dimension for volume |
 | =--rec_zdim=    | INT   | 1000    | z-dimension for reconstruction |
+| =--tilt_axis=   | FLOAT | 86.0    | Estimate for tilt-axis direction, degrees |
 | =--dark_tol=    | FLOAT | 0.7     | Tolerance for dark images (0.0-1.0) |
 | =--tilt_cor=    | INT   | 1       | Tilt-correction flag (1: yes, 0: no) |
 | =--bp_method=   | INT   | 1       | Reconstruction method (1: weighted backprojection, 0: SART) |
-| =--tilt_axis=   | FLOAT | 86.0    | Estimate for tilt-axis direction, degrees |
 | =--flip_vol=    | INT   | 1       | Flag to flip coordinates axes (1: yes, 0: no) |
 | =--transfile=   | INT   | 1       | Flag to generate IMOD XF files (1: yes, 0: no) |
 | =--are_patches= | ANY   | 0 0     | Number of patches in x & y (delimited by spaces) |
-| =--duration=    | ANY   | 30m     | Maximum duration (AreTomo sometimes hangs) |
-
+| =--are_time=    | ANY   | 30m     | Maximum duration (AreTomo sometimes hangs) |
 
 * Parameters
 

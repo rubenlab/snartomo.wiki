@@ -292,7 +292,7 @@ Since the dose can vary considerably, the thresholds are given as a fraction of 
   * =--dosefit_resid= -- maximum residual (default: 0.10 * maximum dose rate)
 
 
-*** Contour-removal
+** Contour-removal
 
 For eTomo reconstructions, the routine for removing bad contours is called "Ruotnocon" (reverse of "no contour"). Contours are removed on the basis of high residuals. The following is an extreme example:
 

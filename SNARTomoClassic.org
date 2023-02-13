@@ -1,8 +1,6 @@
-** SNARTomoClassic
-
 SNARTomoClassic is the non-PACE version of SNARTomo. Since the images are collected at a lower rate, a single GPU is sufficient to keep up.
 
-*** Classic: Quick Start
+* Classic: Quick Start
 
 An example of usage is:
 
@@ -10,7 +8,7 @@ An example of usage is:
 
 More detailed usage will be described below.
 
-*** Classic: Requirements
+* Classic: Requirements
 
 The following requirement is specific to SNARTomoClassic.  This is in addition to the requirements of a gain file and a frame file. Also it needs to know the pixel size, either from an MDOC file or with the =--apix= flag.
 
@@ -30,7 +28,7 @@ SNARTomo expects EER filenames with the following structure:
   * =eer= -- SNARTomo is hardwired to look for EER files.
 
 
-*** Classic: Getting started
+** Classic: Getting started
 
 SNARTomo runs on our on-the-fly server (codenamed "Lorelei"). To log in to the guest account:
 
@@ -43,7 +41,7 @@ Most settings have a default value (everything except the gain reference), so in
 Even better, enter =snartomo-classic --help= (or =snartomo-classic -h=) to see the full list of settings.  
 More information about the specific options can be found below.
 
-*** Classic: Dry run
+** Classic: Dry run
 
 I /strongly/ recommend performing a dry run, with the =--testing= option:
 
@@ -59,7 +57,7 @@ If the dry run produces too much screen output, a useful parameter to change is 
 
 In testing mode, I recommend a verbosity level of 3 or (for big data sets) 2.
 
-*** MDOC input
+** MDOC input
 
 As of 2022 March 14, the pixel size is a required parameter. Previously, we specified the pixel size with the =--apix= command-line option. You can instead provide an example SerialEM MDOC file, in which case SNARTomo will extract the pixel size (and other information) from there.
 
@@ -69,7 +67,7 @@ In addition to the pixel size, SNARTomo will check the defocus values and the nu
 
 I will probably add other sanity checks in the future. I recommend using an MDOC file instead of supplying only the pixel size, and have updated the examples on this page accordingly.
 
-*** Execute!
+** Execute!
 
 Once you are satisfied with the results of the dry run, remove the =--testing= flag. A typical command to start a run might look like:
 
@@ -80,7 +78,7 @@ A log file -- by default =log-snartomo.txt= and overridden by =--log_file= -- wi
 You might want to use tmux to work on a remote machine. If you would like to exit the session while SNARTomo is still running, you might want to start a screen session. Or you can simply leave that console open. I recommend adding an ampersand (=&=) at the end of the command; SNARTomoClassic seems to work more reliably after you've detached a screen session.
 
 
-*** How to stop
+** How to stop
 
 SNARTomo would be content to wait for new data forever. There are two ways for SNARTomo to exit automatically:
 
@@ -96,7 +94,7 @@ SNARTomo would be content to wait for new data forever. There are two ways for S
 /NOTE/ : The last 3D reconstruction will not be computed until SNARTomo thinks that data-collection has ended.
 
 
-*** Troubleshooting
+** Troubleshooting
 
 /UNDER CONSTRUCTION/
 
@@ -104,7 +102,7 @@ SNARTomo would be content to wait for new data forever. There are two ways for S
   * *Program finds only one tilt series or one micrograph* -- make sure your filenames follow the standard convention
 
 
-*** Classic: Settings
+** Classic: Settings
 
 For the most current settings, enter:
 
@@ -218,11 +216,11 @@ Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/gene
 | =--duration=    | ANY   | 30m     | Maximum duration (AreTomo sometimes hangs) |
 
 
-** Parameters
+* Parameters
 
 Unless noted, the following options are available with both SNARTomoPACE and SNARTomoClassic.
 
-*** 3D reconstruction
+** 3D reconstruction
 
 *AreTomo*
 
@@ -247,7 +245,7 @@ If you provide a batch directive but not the =--do_etomo= flag, SNARTomo will co
 Someday, we may provide a default batch directive file, but for now, it is a required input.
 
 
-*** Denoising
+** Denoising
 
 /NOTE/: Both JANNI and Topaz have been crashing the pre-processing server's GPUs (both in and outside of SNARTomo), so at the moment, we have limited denoising to the CPU, which takes longer (2-3 seconds per micrograph on the GPU, vs. 17-18 seconds on the CPU).
 
@@ -274,7 +272,7 @@ To see the full set of parameters, add the =--help= flag, or check the SNARTomo 
 SNARTomo checks whether the Topaz executable is available (that is, whether it is in your $PATH). If it isn't in your $PATH, SNARTomo tries to load the Topaz conda environment. 
 
 
-*** Dose-fitting
+** Dose-fitting
 
 This functionality is only available for the PACE version of SNARTomo at the moment.
 
@@ -308,17 +306,17 @@ Ruotnocon is controlled with the following parameters:
 See the /Outputs -> Tomo/ section below for an example of the residual plot.
 
 
-** Outputs
+* Outputs
 
 By directory...
 
-*** Run directory
+** Run directory
 
   * =log-snartomo.txt= -- specific for SNARTomoClassic
     * contains all screen output (except in the case of =--testing= or =--verbosity=0=)
     * can be overridden by =--log_file=
 
-*** Top-level
+** Top-level
 
   * =commands.txt=
     * contains the command line(s) that were used for runs sent to this output directory
@@ -329,7 +327,7 @@ By directory...
     * also repeated at the top of the log file
   * =/gain_reference.mrc/= -- if input gain reference wasn't in MRC format, the MRC version will be here
 
-*** Logs
+** Logs
 
 Specific for SNARTomoPACE
 
@@ -343,7 +341,7 @@ Specific for SNARTomoPACE
   * =log-mem.txt= -- log of memory usage
   * =plot-mem.gnu= -- plot above with =gnuplot --persist /<logs_directory>//plot-mem.gnu=
 
-*** 1-EER
+** 1-EER
 
 This directory will be empty with SNARTomoPACE
 
@@ -352,14 +350,14 @@ This directory will be empty with SNARTomoPACE
     * Moving the files was the easiest way to keep track of which files have been processed already.
   * =*.mdoc= -- Associated MDOC files, if present in the input directory, will be moved here also.
 
-*** 2-MotionCor2
+** 2-MotionCor2
 
   * =*_mic.mrc= -- Non-dose-weighted motion-corrected micrographs
   * =Logs/*mic.out= -- screen output from MotionCor2
   * =Logs/*Full.log= -- shift parameters for each frame
   * =Logs/*Tiff.log= -- list of micrographs processed (will be a single micrograph in on-the-fly mode)
 
-*** 3-CTFFIND4
+** 3-CTFFIND4
 
   * =SUMMARY.CTF=
     * summary of CTF fits for all micrographs -- extracted from =*_ctf.txt= files
@@ -377,11 +375,11 @@ This directory will be empty with SNARTomoPACE
   * =*_ctf_avrot.pdf= -- 1D profiles, plotted, of experimental and fitted power spectra
   * =*_ctf_avrot.txt= -- 1D profiles, as text
 
-*** 4-Denoised
+** 4-Denoised
 
   * =*_mic.mrc= -- Denoised, non-dose-weighted motion-corrected micrographs
 
-*** 5-Tomo
+** 5-Tomo
 
 Each tilt series will generate its own subdirectory. The outputs will different depending on whether you computed the reconstruction using AreTomo (the default) or IMOD (using the =--do_etomo= flag).
 

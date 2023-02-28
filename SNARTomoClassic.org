@@ -139,7 +139,7 @@ These settings affect multiple steps.
 | =--mdoc_file=      | ANY   | None                               | Single input example MDOC file, to extract pixel size, etc. |
 | =--apix=           | FLOAT | -1.0                               | Pixel size, Å/px |
 | =--verbosity=      | INT   | 4 (3 or 2 recommended for testing) | Verbosity level (0..9) |
-| =--restore_movies= | BOOL  | false                              | Testing mode |
+| =--restore_movies= | BOOL  | false                              | Move already-processed movies from output directory to input directory |
 | =--testing=        | BOOL  | false                              | Testing mode |
 | =--overwrite=      | BOOL  | false                              | Overwrite output directory (only if no EERs) |
 | =--log=            | ANY   | log-snartomo.txt                   | Output log file |
@@ -164,9 +164,9 @@ These settings will rarely need to be changed.
 
 | Flag              | Type  | Default                | Description |
 |-------------------+-------+------------------------+-------------|
+| =--frame_file=    | ANY   | motioncor-frame.txt    | Input MotionCor2 frame file |
 | =--gain_file=     | FILE  | None                   | Input gain file |
 | =--no_gain=       | BOOL  | false                  | Flag when no gain file is to be used |
-| =--frame_file=    | ANY   | motioncor-frame.txt    | Input MotionCor2 frame file |
 | =--motioncor_exe= | ANY   | set in snartomo.bashrc | MotionCor2 executable |
 | =--do_dosewt=     | BOOL  | False                  | Flag to perform dose-weighting |
 | =--mcor_patches=  | ANY   | '0 0'                  | Number of patches in x y, delimited by spaces and in quotes |

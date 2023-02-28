@@ -5,7 +5,6 @@
   * 2022-11-28 -- added FrameCalc to generate MotionCor frames file
   * 2022-11-18 -- PACE version can accept multiple targets files
   * 2022-09-08 -- contour-removal implemented
-  * 2022-08-02 -- AreTomo 1.2.5 now the default
   * 2022-07-25 -- denoising using JANNI
   * 2022-07-22 -- dose-fitting implemented
   * 2022-03-12 -- can use example MDOC file as input

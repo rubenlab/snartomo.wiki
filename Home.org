@@ -63,7 +63,7 @@ C. Source this newly-created file with:
 
 ** Inputs
 
-*** Gain file
+*** Micrograph movies
 
 It is assumed that you have micrograph movies in EER, MRC, or TIFF format.
 

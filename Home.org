@@ -81,8 +81,6 @@ The frame file is used by MotionCor2 for dose-weighting. It is a text file conta
 
 The first value will probably simply be the total number of frames collected. However, you might limit the number frames to include if, for example, your exposure was too long, and you want to keep only the least radiation-damaged frames.
 
-\nbsp{}^{2} test
-
 For the second value, a reasonable rule of thumb is to accumulate 0.15-0.20 electrons per Å\nbsp{}^{2}. For example, at a dose of 3e/Å\nbsp{}^{2} distributed over 600 frames, the dose per EER frame would be 0.005. To accumulate 0.15Å\nbsp{}^{2}, you would need to merge 0.15/(3/600) = 30 frames. The line in the frame file would thus be:
 
 =600 30 0.005=

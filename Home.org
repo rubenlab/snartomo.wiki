@@ -17,11 +17,17 @@
 
 ** Installation
 
+It is assumed that you have working versions of the following:
+ * MotionCor2
+ * CTFFIND4
+ * Topaz or JANNI (if denoising, in their own conda environments), and 
+ * AreTomo and/or IMOD
+
 A. Create conda environment
 
 =conda create --name snartomo python=3.7 matplotlib scipy --yes=
 
-B. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. 
+B. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. For example:
 
 #+BEGIN_EXAMPLE
 #!/bin/bash
@@ -69,7 +75,7 @@ It is assumed that you have micrograph movies in EER, MRC, or TIFF format.
 
 *** Frame file
 
-/NEW! (2022-11-28)/ -- SNARTomoFrameCalc generates this file, given a few inputs.
+/NEW! (2022-11-28)/ -- [[https://github.com/rubenlab/snartomo/wiki/SNARTomoFrameCalc][SNARTomoFrameCalc]] generates this file, given a few input parameters.
 
 The frame file is *required only for EER files* during MotionCor2.
 

@@ -1,6 +1,6 @@
 SNARTomoClassic is the non-PACE version of SNARTomo. Since the images are collected at a lower rate, a single GPU is sufficient to keep up.
 
-* Classic: Quick Start
+* Quick Start
 
 An example of usage is:
 
@@ -8,7 +8,7 @@ An example of usage is:
 
 More detailed usage will be described below.
 
-* Classic: Requirements
+* Requirements
 
 The following requirement is specific to SNARTomoClassic.  This is in addition to the requirements of a gain file and a frame file. Also it needs to know the pixel size, either from an MDOC file or with the =--apix= flag.
 
@@ -28,7 +28,7 @@ SNARTomo expects EER filenames with the following structure:
   * =eer= -- SNARTomo is hardwired to look for EER files.
 
 
-** Classic: Getting started
+** Getting started
 
 SNARTomo runs on our on-the-fly server (codenamed "Lorelei"). To log in to the guest account:
 
@@ -41,7 +41,7 @@ Most settings have a default value (everything except the gain reference), so in
 Even better, enter =snartomo-classic --help= (or =snartomo-classic -h=) to see the full list of settings.  
 More information about the specific options can be found below.
 
-** Classic: Dry run
+** Dry run
 
 I /strongly/ recommend performing a dry run, with the =--testing= option:
 
@@ -102,7 +102,7 @@ SNARTomo would be content to wait for new data forever. There are two ways for S
   * *Program finds only one tilt series or one micrograph* -- make sure your filenames follow the standard convention
 
 
-** Classic: Settings
+** Settings
 
 For the most current settings, enter:
 

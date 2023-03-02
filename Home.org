@@ -32,7 +32,7 @@ B. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. 
 #+BEGIN_EXAMPLE
 #!/bin/bash
 
-# Modified 2022-12-08
+# Modified 2023-02-18
 
 ##### PLEASE DEFINE THE FOLLOWING #####
 

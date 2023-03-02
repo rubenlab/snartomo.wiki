@@ -2,7 +2,7 @@
 
 Data collection is much faster, and is organized differently, compared to typical SerialEM data collection. Thus, the rate-limiting steps have been parallelized.
 
-** PACE: Quick Start
+** Quick Start
 
 An example of usage is:
 
@@ -10,16 +10,17 @@ An example of usage is:
 
 More detailed usage will be described below.
 
-** PACE: Requirements
+** Requirements
 
-*Target files*
+*SerialEM files*
 
-A key input for SNARTomoPace is one or more target files, typically with a filename of the 
-form =*_tgts.txt=. SNARTomoPACE expects the tilt-series MDOC files (typically with a filename of the form =*ts*.mdoc=) to be in the same directory as the target file.
+A key input for SNARTomoPace is one or more target files, typically with a filename of the form =*_tgts.txt=. SNARTomoPACE expects the tilt-series MDOC files (typically with a filename of the form =*ts*.mdoc=) to be in the same directory as the target file.
 
 To briefly summarize how SNARTomoPACE works, it reads the target file, and determines the name of the associated tilt-series MDOC files. New movie files are then scanned, in the sequence in which the corresponding tilt-series MDOC file appears in the target file.
 
-SNARTomoPACE, as of 2022-11-18 accepts multiple targets files. If more than one is specified, they must be enclosed in quotes.
+Note that if multiple target files are specified, they must be enclosed in quotes. Conversely, quotes are not requires around a single target file.
+
+Alternatively, you can provide a single MDOC file, using the flag =--mdoc_file==
 
 *Movie files*
 
@@ -27,16 +28,16 @@ As of 2023-02-28, SNARTomoPACE accepts EER, MRC, or TIFF movies as input. The co
 
 *Last angle*
 
-In on-the-fly mode, SNARTomoPACE needs a signal to decide when to start computing the 3D reconstruction. That signal is when the last angle in the last tilt series in the target file is reached.
+In on-the-fly mode, SNARTomoPACE needs a signal to decide when to start computing the 3D reconstruction. That signal is when the last angle in the last tilt series in the target file is reached, using the flag =--last_tilt=
 
-/NOTE1/: If you leave out the =--live= flag, you don't need this parameter. Instead, SNARTomo will simply search the contents of the MDOC files, assuming that they are complete.
+If you're not computing on-the-fly (in other words, if you leave out the =--live= flag), you don't need this parameter. Instead, SNARTomo will simply search the contents of the MDOC files, assuming that they are complete.
 
-/NOTE2/: The last angle does not necessarily correspond to the *highest* tilt angle, simply the chronologically /*last*/ tilt angle. Under typical usage, the first tilt angle is positive, and the last tilt angle would then be the most-negative angle.
+/NOTE1/: The last angle does not necessarily correspond to the *highest* tilt angle, simply the chronologically /*last*/ tilt angle. Under typical usage, the first tilt angle is positive, and the last tilt angle would then be the most-negative angle.
 
-/NOTE3/: It is assumed that every tilt series is collected to the same last angle. If the last angle varies, the program may get stuck while looking for a movie file which will never exist. Instead, run SNARTomoPACE separately for tilt series which are collected to a different last angle.
+/NOTE2/: It is assumed that every tilt series is collected to the same last angle. If the last angle varies, the program may get stuck while looking for a movie file which will never exist. Instead, run SNARTomoPACE separately for tilt series which are collected to a different last angle.
 
 
-** PACE: Getting started
+** Getting started
 
 The examples below will assume that your movies are in EER format. With EERs, a =--frame_file=  is required.
 
@@ -52,7 +53,7 @@ At a minimum, you could simply type =snartomo-pace --target_files <"target_files
 Even better, enter =snartomo-pace --help= (or =snartomo-pace -h=) to see the full list of settings.  
 More information about the specific options can be found below.
 
-** PACE: Dry run
+** Dry run
 
 I recommend performing a dry run, with the =--testing= option. 
 
@@ -90,7 +91,7 @@ In live mode, the =--live= flag tells SNARTomoPACE to look for new EER files con
 In both live and batch modes, there will be text written continuously to the screen, so it may be impractical to continue using that console. You might want to use tmux or screen to work elsewhere. If you would like to exit the session while SNARTomo is still running, you might want to start a tmux or screen session. Alternatively, you can simply leave that console open.
 
 
-** PACE: Settings
+** Settings
 
 For the most current settings, enter:
 
@@ -106,6 +107,15 @@ The "=" is optional, and can be replaced by one or more spaces.
 
 Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/general-scripts-public/-/blob/master/bash/snippets/argumentparser/argumentparser_dynamic.sh][Markus Stabrin's argumentparser_dynamic.sh]].
 
+*SerialEM settings*
+
+Either one or more target files, or an MDOC file, is required.
+
+| Flag             | Type  | Default | Description |
+|------------------+-------+---------+-------------|
+| =--target_files= | ANY   | None    | Input target files, surrounded by quotes if more than one |
+| =--mdoc_file=    | ANY   | None    | Single MDOC file |
+
 *Movie settings*
 
 One of these three flags is required.
@@ -115,12 +125,6 @@ One of these three flags is required.
 | =--eer_dir=     | DIR   | frames  | Input EER directory |
 | =--mrc_dir=     | DIR   | frames  | Input MRC directory |
 | =--tif_dir=     | DIR   | frames  | Input TIFF directory |
-
-*Required*
-
-| Flag             | Type  | Default | Description |
-|------------------+-------+---------+-------------|
-| =--target_files= | FILE  | None    | Input target files, surround by quotes if more than one |
 
 *Global*
 

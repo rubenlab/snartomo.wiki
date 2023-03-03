@@ -15,6 +15,10 @@
   * 2021-12-11 -- times out after specified number of minutes
   * 2021-12-09 -- on-the-fly mode works correctly
 
+** Bugs
+
+Denoising not working at the moment, and is disabled.
+
 ** Installation
 
 It is assumed that you have working versions of the following:

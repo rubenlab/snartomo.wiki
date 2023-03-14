@@ -17,7 +17,7 @@
 
 ** Bugs
 
-Denoising not working at the moment, and is disabled.
+Denoising CPU should work again, on the GPU not working yet.
 
 ** Installation
 

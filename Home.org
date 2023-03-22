@@ -17,7 +17,7 @@
 
 ** Bugs
 
-Denoising CPU should work again, on the GPU not working yet.
+Denoising using a single GPU is working, untested for multiple GPUs.
 
 ** Installation
 

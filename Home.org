@@ -116,19 +116,19 @@ The web interface will generate command lines for SNARTomoPACE, SNARTomoClassic,
 
 ** Wiki links
 
-*** SNARTomoPACE
+**** SNARTomoPACE
 
 SNARTomoPACE is the PACE-tomo version of SNARTomo. Since the tilt series are collected in parallel, multiple GPUs are required to keep up.
 
 [[https://github.com/rubenlab/snartomo/wiki/SNARTomoPACE][SNARTomoPACE]]
 
-*** SNARTomoClassic
+**** SNARTomoClassic
 
 SNARTomoClassic is the non-PACE version of SNARTomo. Since the images are collected at a lower rate, a single GPU is sufficient to keep up.
 
 [[https://github.com/rubenlab/snartomo/wiki/SNARTomoClassic][SNARTomoClassic]]
 
-*** SNARTomoFrameCalc
+**** SNARTomoFrameCalc
 
 I have written a script called SNARTomoFrameCalc which generates the frames file. It requires two general pieces of information (along with some other parameters):
 

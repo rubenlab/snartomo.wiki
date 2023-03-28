@@ -106,24 +106,6 @@ The gain file can either be in TIFF or MRC format. If it's in TIFF format, SNART
 
 If you don't have a gain file, include the =--no_gain= flag, or else SNARTomo will assume that you forgot about it.
 
-** SNARTomoPACE
-
-SNARTomoPACE is the PACE-tomo version of SNARTomo. Since the tilt series are collected in parallel, multiple GPUs are required to keep up.
-
-[[https://github.com/rubenlab/snartomo/wiki/SNARTomoPACE][SNARTomoPACE]]
-
-** SNARTomoClassic
-
-SNARTomoClassic is the non-PACE version of SNARTomo. Since the images are collected at a lower rate, a single GPU is sufficient to keep up.
-
-[[https://github.com/rubenlab/snartomo/wiki/SNARTomoClassic][SNARTomoClassic]]
-
-** SNARTomoFrameCalc
-
-I have written a script called SNARTomoFrameCalc which generates the frames file. It requires two general pieces of information (along with some other parameters):
-
-[[https://github.com/rubenlab/snartomo/wiki/SNARTomoFrameCalc][SNARTomoFrameCalc]]
-
 **  Web Interface
 
 SNARTomoGUI is a web interface to help you generate a SNARTomo command.
@@ -131,3 +113,23 @@ SNARTomoGUI is a web interface to help you generate a SNARTomo command.
 [[https://rubenlab.github.io/snartomo-gui/#/]]
 
 The web interface will generate command lines for SNARTomoPACE, SNARTomoClassic, and SNARTomoFrameCalc.
+
+** Wiki links
+
+*** SNARTomoPACE
+
+SNARTomoPACE is the PACE-tomo version of SNARTomo. Since the tilt series are collected in parallel, multiple GPUs are required to keep up.
+
+[[https://github.com/rubenlab/snartomo/wiki/SNARTomoPACE][SNARTomoPACE]]
+
+*** SNARTomoClassic
+
+SNARTomoClassic is the non-PACE version of SNARTomo. Since the images are collected at a lower rate, a single GPU is sufficient to keep up.
+
+[[https://github.com/rubenlab/snartomo/wiki/SNARTomoClassic][SNARTomoClassic]]
+
+*** SNARTomoFrameCalc
+
+I have written a script called SNARTomoFrameCalc which generates the frames file. It requires two general pieces of information (along with some other parameters):
+
+[[https://github.com/rubenlab/snartomo/wiki/SNARTomoFrameCalc][SNARTomoFrameCalc]]

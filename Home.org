@@ -118,18 +118,12 @@ The web interface will generate command lines for SNARTomoPACE, SNARTomoClassic,
 
 **** SNARTomoPACE
 
-SNARTomoPACE is the PACE-tomo version of SNARTomo. Since the tilt series are collected in parallel, multiple GPUs are required to keep up.
-
-[[https://github.com/rubenlab/snartomo/wiki/SNARTomoPACE][SNARTomoPACE]]
+[[https://github.com/rubenlab/snartomo/wiki/SNARTomoPACE][SNARTomoPACE]] is the PACE-tomo version of SNARTomo. Since the tilt series are collected in parallel, multiple GPUs are required to keep up.
 
 **** SNARTomoClassic
 
-SNARTomoClassic is the non-PACE version of SNARTomo. Since the images are collected at a lower rate, a single GPU is sufficient to keep up.
-
-[[https://github.com/rubenlab/snartomo/wiki/SNARTomoClassic][SNARTomoClassic]]
+[[https://github.com/rubenlab/snartomo/wiki/SNARTomoClassic][SNARTomoClassic]] is the non-PACE version of SNARTomo. Since the images are collected at a lower rate, a single GPU is sufficient to keep up.
 
 **** SNARTomoFrameCalc
 
-I have written a script called SNARTomoFrameCalc which generates the frames file. It requires two general pieces of information (along with some other parameters):
-
-[[https://github.com/rubenlab/snartomo/wiki/SNARTomoFrameCalc][SNARTomoFrameCalc]]
+[[https://github.com/rubenlab/snartomo/wiki/SNARTomoFrameCalc][SNARTomoFrameCalc]] generates a MotionCor2 frames file for EERs. 

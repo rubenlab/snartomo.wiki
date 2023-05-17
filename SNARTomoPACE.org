@@ -6,7 +6,7 @@ Data collection is much faster, and is organized differently, compared to typica
 
 An example of usage is:
 
-=snartomo-pace --target_files "target_file*.txt" --gain_file gain_reference --frame_file motioncor_frame_file --last_tilt last_tilt_angle --eer_dir frames/ --outdir output_directory/ --live=
+=snartomo-pace --target_files "target_file*.txt" --gain_file gain_reference --frame_file motioncor_frame_file --eer_dir frames/ --live --last_tilt last_tilt_angle=
 
 More detailed usage will be described below.
 
@@ -32,7 +32,7 @@ In on-the-fly mode, SNARTomoPACE needs a signal to decide when to start computin
 
 If you're not computing on-the-fly (in other words, if you leave out the =--live= flag), you don't need this parameter. Instead, SNARTomo will simply search the contents of the MDOC files, assuming that they are complete.
 
-/NOTE1/: The last angle does not necessarily correspond to the *highest* tilt angle, simply the chronologically /*last*/ tilt angle. Under typical usage, the first tilt angle is positive, and the last tilt angle would then be the most-negative angle.
+/NOTE1/: The last angle does not necessarily correspond to the *highest* tilt angle, simply the chronologically *last* tilt angle. Under typical usage, the first tilt angle is positive, and the last tilt angle would then be the most-negative angle.
 
 /NOTE2/: It is assumed that every tilt series is collected to the same last angle. If the last angle varies, the program may get stuck while looking for a movie file which will never exist. Instead, run SNARTomoPACE separately for tilt series which are collected to a different last angle.
 
@@ -48,7 +48,7 @@ Most settings have a default value. The following parameters are required:
   * =--last_tilt= -- required only in live mode
   * =--gain_file= or =--no_gain= -- If you provide neither flag, SNARTomo will assume that you forgot about the gain file.
 
-At a minimum, you could simply type =snartomo-pace --target_files <"target_files*.txt"> --gain_file <gain_reference>= without any further options specified.  I recommend a "dry run", as described below. 
+At a minimum, you could simply type =snartomo-pace --target_files "target_files*.txt" --gain_file <gain_reference>= without any further options specified.  I recommend a "dry run", as described below. 
 
 Even better, enter =snartomo-pace --help= (or =snartomo-pace -h=) to see the full list of settings.  
 More information about the specific options can be found below.
@@ -63,7 +63,7 @@ The information written to the screen before SNARTomo starts looking for individ
 
 If you are still collecting data, SNARTomo will continue to look for new files, and will not stop on its own. Enter =ctrl-c= to exit from a dry run.
 
-Since SNARTomoPACE is parallelized, it produces output faster, and in a wider variety. Only a summary is written to the console terminal, for example, validation, and a counter for detected files. Instead, more detailed information will be written to specialized files in the =Logs= output subdirectory. The main log file, =Logs/snartomo.txt=, will closely resemble the screen output. The MotionCor2 output file, =Logs/motioncor2.txt=, will contain the detailed screen output of MotionCor2, et cetera. A more complete list of the log files is listed in the /Outputs/ section.
+Since SNARTomoPACE is parallelized, it produces output faster, and in a wider variety. Only a summary is written to the console terminal, for example, validation, warnings, and a counter for detected files. Instead, more detailed information will be written to specialized files in the =Logs= output subdirectory. The main log file, =Logs/snartomo.txt=, will closely resemble the screen output. The MotionCor2 output file, =Logs/motioncor2.txt=, will contain the detailed screen output of MotionCor2, et cetera. A more complete list of the log files is listed in the /Outputs/ section.
 
 
 ** Batch vs. live mode
@@ -84,7 +84,7 @@ In batch mode, the MDOC files will be assumed to be complete, and SNARTomoPACE w
 
 In live mode, the =--live= flag tells SNARTomoPACE to look for new EER files continuously.  In addition, the =--last_tilt= flag tells SNARTomoPACE when to start computing the 3D reconstructions.
 
-=snartomo-pace --target_files "target_files*.txt" --eer_dir frames/ --frame_file motioncor_frame_file --gain_file gain_reference *--last_tilt last_tilt_angle* *--live*=
+=snartomo-pace --target_files "target_files*.txt" --eer_dir frames/ --frame_file motioncor_frame_file --gain_file gain_reference --last_tilt last_tilt_angle --live=
 
 *tmux/screen*
 
@@ -105,7 +105,7 @@ Any of these parameters can be overridden on the command with the use of the app
 
 The "=" is optional, and can be replaced by one or more spaces.
 
-Data type as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/general-scripts-public/-/blob/master/bash/snippets/argumentparser/argumentparser_dynamic.sh][Markus Stabrin's argumentparser_dynamic.sh]].
+Data type below is as defined in [[https://gitlab.gwdg.de/mpi-dortmund/ze-edv-public/general-scripts-public/-/blob/master/bash/snippets/argumentparser/argumentparser_dynamic.sh][Markus Stabrin's argumentparser_dynamic.sh]].
 
 *SerialEM settings*
 
@@ -141,7 +141,7 @@ These settings affect multiple steps.
 | =--overwrite=   | BOOL  | false                  | Overwrite output directory (only if no EERs) |
 | =--verbosity=   | INT   | 5                      | Verbosity level (0..9) |
 | =--max_minutes= | INT   | 100                    | Maximum run time, minutes |
-| =--kv=          | FLOAT | 300.0                  | Voltage, kV |
+| =--kv=          | FLOAT | set in snartomo.bashrc | Voltage, kV |
 | =--overwrite=   | BOOL  | false                  | Overwrite output directory (only if no EERs) |
 | =--no_redo3d=   | BOOL  | false                  | Flag to NOT overwrite pre-existing 3D reconstructions |
 | =--denoise_gpu= | BOOL  | set in snartomo.bashrc | Testing mode |
@@ -150,13 +150,13 @@ These settings affect multiple steps.
 
 | Flag                | Type  | Default                | Description |
 |---------------------+-------+------------------------+-------------|
-| =--search_interval= | INT   | 2                      | Interval to check for files and resources, seconds |
-| =--tilt_tolerance=  | FLOAT | 0.2                    | Pixel size, Å/px |
+| =--search_interval= | INT   | set in snartomo.bashrc | Interval to check for files and resources, seconds |
+| =--tilt_tolerance=  | FLOAT | set in snartomo.bashrc | Pixel size, Å/px |
 | =--slow=            | BOOL  | false                  | In testing mode, simulates a delay in file creation |
-| =--ram_warn=        | FLOAT | 20.0                   | Free system memory (GB) before warning printed |
-| =--ram_kill=        | FLOAT | 10.0                   | Free system memory (GB) before exiting |
+| =--ram_warn=        | FLOAT | set in snartomo.bashrc | Free system memory (GB) before warning printed |
+| =--ram_kill=        | FLOAT | set in snartomo.bashrc | Free system memory (GB) before exiting |
 | =--eer_local=       | BOOL  | set in snartomo.bashrc | Flag to temporarily copy EER files locally |
-| =--eer_latency=     | FLOAT | 7                      | Maximum header read time (seconds) before micrograph is copied locally |
+| =--eer_latency=     | FLOAT | set in snartomo.bashrc | Maximum header read time (seconds) before micrograph is copied locally |
 | =--debug=           | BOOL  | false                  | Flag for debugging |
 
 *MotionCor2*
@@ -167,38 +167,40 @@ These settings affect multiple steps.
 | =--gain_file=       | FILE  | None                   | Input gain file |
 | =--no_gain=         | BOOL  | false                  | Flag when no gain file is to be used |
 | =--motioncor_exe=   | ANY   | set in snartomo.bashrc | MotionCor2 executable | 
-| =--mcor_patches=    | ANY   | '0 0'                  | Number of patches in x y, delimited by spaces and in quotes |
+| =--mcor_patches=    | ANY   | set in snartomo.bashrc | Number of patches in x y, delimited by spaces and in quotes |
 | =--do_splitsum=     | BOOL  | False                  | Split frames into half-sets |
 | =--split_sum=       | INT   | 0                      | (DEPRECATED) Split frames into half-sets (0: no, 1: yes) |
 | =--reffrm=          | INT   | 1                      | Reference frame (0: first, 1: middle) |
 | =--do_outstack=     | BOOL  | False                  | Write aligned stacks |
-| =--mc2_wait=        | FLOAT | 400                    | Maximum wait (seconds) for competing user's MotionCor2_FreeGpus.txt file to be deleted |
-| =--min_frames=      | INT   | 400                    | Minimum number of frames (EERs only) before printing warning |
-| =--max_frames=      | INT   | 1200                   | Maximum number of frames (EERs only) before printing warning |
+| =--mc2_wait=        | FLOAT | set in snartomo.bashrc | Maximum wait (seconds) for competing user's MotionCor2_FreeGpus.txt file to be deleted |
+| =--min_frames=      | INT   | set in snartomo.bashrc | Minimum number of frames (EERs only) before printing warning |
+| =--max_frames=      | INT   | set in snartomo.bashrc | Maximum number of frames (EERs only) before printing warning |
 
 *CTFFIND4*
 
 | Flag            | Type  | Default                | Description |
 |-----------------+-------+------------------------+-------------|
-| =--ctffind_dir= | ANY   | set in snartomo.bashrc | CTFFIND executable directory |
-| =--ctf_slots=   | INT   | 2                      | Maximum number of CTFFIND4 processes to run concurrently |
-| =--cs=          | FLOAT | 2.7                    | Spherical aberration constant |
-| =--ac=          | FLOAT | 0.07                   | Amplitude contrast |
-| =--box=         | INT   | 512                    | Tile size for power-spectrum calculation |
-| =--res_lo=      | FLOAT | 30.0                   | Low-resolution limit for CTF fitting, Å |
-| =--res_hi=      | FLOAT | 9.0                    | High-resolution limit for CTF fitting, Å |
-| =--df_lo=       | FLOAT | 30000.0                | Minimum defocus value, Å |
-| =--df_hi=       | FLOAT | 70000.0                | Maximum defocus value, Å |
-| =--df_step=     | FLOAT | 500.0                  | Defocus search step during fitting, Å |
-| =--ast_step=    | FLOAT | 100.0                  | Astigmatism search step during fitting, Å |
+| =--ctffind_dir=   | ANY   | set in snartomo.bashrc | CTFFIND executable directory |
+| =--ctf_slots=     | INT   | set in snartomo.bashrc | Maximum number of CTFFIND4 processes to run concurrently |
+| =--cs=            | FLOAT | set in snartomo.bashrc | Spherical aberration constant |
+| =--ac=            | FLOAT | set in snartomo.bashrc | Amplitude contrast |
+| =--box=           | INT   | set in snartomo.bashrc | Tile size for power-spectrum calculation |
+| =--res_lo=        | FLOAT | set in snartomo.bashrc | Low-resolution limit for CTF fitting, Å |
+| =--res_hi=        | FLOAT | set in snartomo.bashrc | High-resolution limit for CTF fitting, Å |
+| =--df_lo=         | FLOAT | set in snartomo.bashrc | Minimum defocus value, Å |
+| =--df_hi=         | FLOAT | set in snartomo.bashrc | Maximum defocus value, Å |
+| =--df_step=       | FLOAT | set in snartomo.bashrc | Defocus search step during fitting, Å |
+| =--ast_step=      | FLOAT | set in snartomo.bashrc | Astigmatism search step during fitting, Å |
+| =--ctf1d_dpi=     | INT   | 250                    | Resolution (dpi) of PNG of 1D CTF profile |
+| =--ctfplot_first= | INT   | -1                     | Plots first CTF data for first N images in tilt series (-1 -> all) |
 
 *JANNI*
 
 | Flag              | Type | Default                | Description |
 |-------------------+------+------------------------+-------------|
 | =--do_janni=      | BOOL | false                  | Flag to denoise using JANNI|
-| =--janni_batch=   | INT  | 24                     | Number of patches predicted in parallel |
-| =--janni_overlap= | INT  | 4                      | Overlap between patches, pixels |
+| =--janni_batch=   | INT  | set in snartomo.bashrc | Number of patches predicted in parallel |
+| =--janni_overlap= | INT  | set in snartomo.bashrc | Overlap between patches, pixels |
 | =--janni_model=   | ANY  | set in snartomo.bashrc | JANNI "h5" model file | 
 | =--janni_env=     | ANY  | set in snartomo.bashrc | Conda environment | 
 
@@ -207,49 +209,50 @@ These settings affect multiple steps.
 | Flag            | Type | Default                | Description |
 |-----------------+------+------------------------+-------------|
 | =--do_topaz=    | BOOL | false                  | Flag to denoise using Topaz|
-| =--topaz_patch= | INT  | 2048                   | Patch size |
+| =--topaz_patch= | INT  | set in snartomo.bashrc | Patch size |
 | =--topaz_env=   | ANY  | set in snartomo.bashrc | Conda environment |
+| =--topaz_time=  | ANY  | set in snartomo.bashrc | Maximum duration (Topaz sometimes hangs) |
 
 *DoseDiscriminator*
 
 Settings for dose-fitting.
 
-| Flag                | Type  | Default | Description |
-|---------------------+-------+---------+-------------|
-| =--dosefit_min=     | FLOAT | 0.10    | Minimum dose rate allowed, as a fraction of maximum dose rate |
-| =--dosefit_resid=   | FLOAT | 0.10    | Maximum residual during dose-fitting, as a fraction of maximum |
-| =--dosefit_verbose= | INT   | 6       | Verbosity in log file (0..8) |
+| Flag                | Type  | Default                | Description |
+|---------------------+-------+------------------------+-------------|
+| =--dosefit_min=     | FLOAT | set in snartomo.bashrc | Minimum dose rate allowed, as a fraction of maximum dose rate |
+| =--dosefit_resid=   | FLOAT | set in snartomo.bashrc | Maximum residual during dose-fitting, as a fraction of maximum |
+| =--dosefit_verbose= | INT   | 6                      | Verbosity in log file (0..8) |
 
 *IMOD*
 
 | Flag                | Type  | Default                | Description |
 |---------------------+-------+------------------------+-------------|
 | =--batch_directive= | ANY   | batchDirective.adoc    | IMOD batch directive file |
-| =--imod_slots=      | INT   | 2                      | Maximum number of IMOD reconstructions to run concurrently |
+| =--imod_slots=      | INT   | set in snartomo.bashrc | Maximum number of IMOD reconstructions to run concurrently |
 | =--imod_dir=        | ANY   | set in snartomo.bashrc | IMOD executable directory |
 
 *Ruotnocon*
 
 Settings for contour removal in IMOD reconstruction.
 
-| Flag             | Type  | Default | Description |
-|------------------+-------+---------+-------------|
-| =--do_ruotnocon= | BOOL  | false   | Flag to remove contours |
-| =--ruotnocon_sd= | FLOAT | 3.0     | Cutoff in units of sigma for residual |
+| Flag             | Type  | Default                | Description |
+|------------------+-------+------------------------+-------------|
+| =--do_ruotnocon= | BOOL  | false                  | Flag to remove contours |
+| =--ruotnocon_sd= | FLOAT | set in snartomo.bashrc | Cutoff in units of sigma for residual |
 
 *AreTomo*
 
-| Flag            | Type  | Default | Description |
-|-----------------+-------+---------+-------------|
-| =--are_bin=     | INT   | 8       | Binning factor for reconstruction |
-| =--are_patches= | ANY   | 0 0     | Number of patches in x & y (delimited by spaces) |
-| =--dark_tol=    | FLOAT | 0.7     | Tolerance for dark images (0.0-1.0) |
-| =--vol_zdim=    | INT   | 1600    | z-dimension for volume |
-| =--rec_zdim=    | INT   | 1000    | z-dimension for reconstruction |
-| =--tilt_cor=    | INT   | 1       | Tilt-correction flag (1: yes, 0: no) |
-| =--bp_method=   | INT   | 1       | Reconstruction method (1: weighted backprojection, 0: SART) |
-| =--flip_vol=    | INT   | 1       | Flag to flip coordinates axes (1: yes, 0: no) |
-| =--transfile=   | INT   | 1       | Flag to generate IMOD XF files (1: yes, 0: no) |
-| =--are_time=    | ANY   | 30m     | Maximum duration (AreTomo sometimes hangs) |
-| =--tilt_axis=   | FLOAT | 86.0    | Estimate for tilt-axis direction, degrees |
+| Flag            | Type  | Default                | Description |
+|-----------------+-------+------------------------+-------------|
+| =--are_bin=     | INT   | set in snartomo.bashrc | Binning factor for reconstruction |
+| =--are_patches= | ANY   | set in snartomo.bashrc | Number of patches in x & y (delimited by spaces) |
+| =--dark_tol=    | FLOAT | set in snartomo.bashrc | Tolerance for dark images (0.0-1.0) |
+| =--vol_zdim=    | INT   | set in snartomo.bashrc | z-dimension for volume |
+| =--rec_zdim=    | INT   | set in snartomo.bashrc | z-dimension for reconstruction |
+| =--tilt_cor=    | INT   | set in snartomo.bashrc | Tilt-correction flag (1: yes, 0: no) |
+| =--bp_method=   | INT   | set in snartomo.bashrc | Reconstruction method (1: weighted backprojection, 0: SART) |
+| =--flip_vol=    | INT   | set in snartomo.bashrc | Flag to flip coordinates axes (1: yes, 0: no) |
+| =--transfile=   | INT   | set in snartomo.bashrc | Flag to generate IMOD XF files (1: yes, 0: no) |
+| =--are_time=    | ANY   | set in snartomo.bashrc | Maximum duration (AreTomo sometimes hangs) |
+| =--tilt_axis=   | FLOAT | set in snartomo.bashrc | Estimate for tilt-axis direction, degrees |
 | =--aretomo_exe= | ANY   | set in snartomo.bashrc | AreTomo executable |

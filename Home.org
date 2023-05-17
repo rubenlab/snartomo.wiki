@@ -18,7 +18,7 @@
 
 ** Bugs
 
-Denoising using a single GPU is working, untested for multiple GPUs.
+Denoising now tested using multiple GPUs.
 
 ** Installation
 

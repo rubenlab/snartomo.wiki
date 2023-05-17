@@ -1,4 +1,4 @@
-** Changelog
+* Changelog
 
   * 2023-05-16 -- moved more parameters to snartomo.bashrc
   * 2023-02-28 -- added support for MRC and TIFF movies
@@ -16,11 +16,11 @@
   * 2021-12-11 -- times out after specified number of minutes
   * 2021-12-09 -- on-the-fly mode works correctly
 
-** Bugs
+* Bugs
 
 Denoising now tested and working using multiple GPUs.
 
-** Installation
+* Installation
 
 It is assumed that you have working versions of the following:
  * MotionCor2
@@ -128,13 +128,13 @@ C. Source this newly-created file with:
 
 =source snartomo.bashrc=
 
-** Inputs
+* Inputs
 
-*** Micrograph movies
+** Micrograph movies
 
 It is assumed that you have micrograph movies in EER, MRC, or TIFF format.
 
-*** Frame file
+** Frame file
 
 [[https://github.com/rubenlab/snartomo/wiki/SNARTomoFrameCalc][SNARTomoFrameCalc]] generates this file, given a few input parameters.
 
@@ -154,7 +154,7 @@ For the second value, a reasonable rule of thumb is to accumulate 0.15-0.20 elec
 
 In theory, a frames file can have multiple lines, if for example the first N frames were to be handled differently than the next M frames. However, we haven't tested this functionality yet.
 
-*** Gain file
+** Gain file
 
 The gain file is used to compensate for systematic errors in the camera. 
 
@@ -162,7 +162,7 @@ The gain file can either be in TIFF or MRC format. If it's in TIFF format, SNART
 
 If you don't have a gain file, include the =--no_gain= flag, or else SNARTomo will assume that you forgot about it.
 
-**  Web Interface
+*  Web Interface
 
 SNARTomoGUI is a web interface to help you generate a SNARTomo command.
 
@@ -170,7 +170,7 @@ SNARTomoGUI is a web interface to help you generate a SNARTomo command.
 
 The web interface will generate command lines for SNARTomoPACE, SNARTomoClassic, and SNARTomoFrameCalc.
 
-** Wiki links
+* Wiki links
 
 *SNARTomoPACE*
 

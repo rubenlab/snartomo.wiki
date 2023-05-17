@@ -18,7 +18,7 @@
 
 ** Bugs
 
-Denoising now tested using multiple GPUs.
+Denoising now tested and working using multiple GPUs.
 
 ** Installation
 

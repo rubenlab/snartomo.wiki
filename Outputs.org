@@ -205,3 +205,16 @@ See the "Parameters" section above to see how to adjust these threshold paramete
 
 *CTF plot*
 
+Below is an example of the output of =ctfbyts.py=, called =ctfbyts.png= in the /Images/ directory.
+
+[[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/238958265-7c546496-caa8-43ba-8898-39707007a99d.png]]
+
+Each column represents the data for each tilt series. The earliest images in the tilt series are colored in blue, and the later images are colored in yellow. 
+
+The top panel is the fitted resolution, as determined by CTFFIND4. The units on the left vertical axis (x1-axis) are reciprocal Angstroms, and in simple Angstroms on the right (x2). As the dose increases, and as the tilt increases, the fitted resolution gets worse.
+
+The second panel down is CTFFIND4's "CCFit" value. As the dose increases, and as the tilt increases, the correlation gets worse.
+
+The third panel down is CTFFIND4's estimated defocus value. As the dose increases, and as the tilt increases, the estimated defocus deviates more from the desired defocus.
+
+It may be uninteresting to observe the data for the later images. To plot only the first (for example) 15 micrographs, add =--ctfplot_first 15= flag to the SNARTomo command line.

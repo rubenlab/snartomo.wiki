@@ -182,7 +182,7 @@ AreTomo is currently the default, used if you don't have an eTomo batch directiv
 
 Starting with AreTomo 1.2, the program now removes dark images by default, with a parameter called "DarkTol". This parameter (default: 0.7) can be changed with the SNARTomo flag =--dark_tol=.
 
-Another important parameter is the number of patches. During alignment, AreTomo can optionally divide the micrograph into patches. This parameter is set using the flag =--are_patches=. The default is ="0 0"=. To use a 5x5 array of patches, for example, add =--are_patches "5 5"=. (The quotes around "5 5" are required.) The alignment will be better, but the cost is speed. Without patches, AreTomo takes <2 minutes, whereas with a 5x5 array, AreTomo takes ~30 minutes.
+Another important parameter is the number of patches. During alignment, AreTomo can optionally divide the micrograph into patches. This parameter is set using the flag =--are_patches=. The default is "0 0". To use a 5x5 array of patches, for example, use "5 5". (The quotes around "5 5" are required.) The alignment will be better, but the cost is speed. Without patches, AreTomo takes <2 minutes, whereas with a 5x5 array, AreTomo takes ~30 minutes.
 
 *eTomo*
 
@@ -194,8 +194,6 @@ An additional parameter is required: =--batch_directive batch_directive.adoc=
 
 /NOTE/: Users are responsible for making sure their batch directive files are consistent with their data. Currently, only the pixel size is confirmed.
 
-Someday, we may provide a default batch directive file, but for now, it is a required input.
-
 
 ** Denoising
 
@@ -205,9 +203,7 @@ Someday, we may provide a default batch directive file, but for now, it is a req
 
 To perform denoising in SNARTomo using JANNI, add the =--do_janni= flag.
 
-To see the full set of parameters, add the =--help= flag, or check the SNARTomo web interface.
-
-SNARTomo checks whether the JANNI executable is available (that is, whether it is in your $PATH). If it isn't in your $PATH, SNARTomo tries to load the JANNI conda environment. 
+SNARTomo checks whether the JANNI executable is available (that is, whether it is in your $PATH). If it isn't in your $PATH, SNARTomo tries to load the JANNI conda environment, as defined in your =snartomo.bashrc= file (see above). 
 
 *Topaz*
 
@@ -219,7 +215,7 @@ One notable parameter is the =--topaz_patch= flag. If not specified, the entire 
 
 To see the full set of parameters, add the =--help= flag, or check the SNARTomo web interface.
 
-SNARTomo checks whether the Topaz executable is available (that is, whether it is in your $PATH). If it isn't in your $PATH, SNARTomo tries to load the Topaz conda environment. 
+SNARTomo checks whether the Topaz executable is available (that is, whether it is in your $PATH). If it isn't in your $PATH, SNARTomo tries to load the Topaz conda environment, as defined in your =snartomo.bashrc= file (see above). 
 
 
 ** Dose-fitting
@@ -253,111 +249,7 @@ Ruotnocon is controlled with the following parameters:
   * =--do_ruotnocon= -- True or false (default: false)
   * =--ruotnocon_sd= -- Number of standard deviations for residuals, beyond which contours will be removed (default: 3)
 
-See the /Outputs -> Tomo/ section below for an example of the residual plot.
-
-
-* Outputs
-
-By directory...
-
-** Run directory
-
-  * =log-snartomo.txt= -- specific for SNARTomoClassic
-    * contains all screen output (except in the case of =--testing= or =--verbosity=0=)
-    * can be overridden by =--log_file=
-
-** Top-level
-
-  * =commands.txt=
-    * contains the command line(s) that were used for runs sent to this output directory
-    * If multiple run specified the same output directory, the command lines will be appended.
-    * useful for bookkeeping
-  * =settings.txt=
-    * contains settings -- both user-specified and default -- for last run
-    * also repeated at the top of the log file
-  * =<gain_reference.mrc>= -- if input gain reference wasn't in MRC format, the MRC version will be here
-
-** Logs
-
-** 1-Movies
-
-This directory will be empty with SNARTomoPACE
-
-  * Movie files will be moved here. Moving the files was the easiest way to keep track of which files have been processed already.
-
-** 2-MotionCor2
-
-  * =*_mic.mrc= -- Non-dose-weighted motion-corrected micrographs
-  * =Logs/*mic.out= -- screen output from MotionCor2
-  * =Logs/*Full.log= -- shift parameters for each frame
-  * =Logs/*Tiff.log= -- list of micrographs processed (will be a single micrograph in on-the-fly mode)
-
-** 3-CTFFIND4
-
-  * =SUMMARY.CTF=
-    * summary of CTF fits for all micrographs -- extracted from =*_ctf.txt= files
-    * Each tomogram directory (below) will contain the corresponding subset.
-    * Columns:
-      * 0: micrograph name
-      * 1: micrograph number (1 in on-the-fly mode)
-      * 2: defocus along minor axis
-      * 3: defocus along major axis
-      * 4: angle of astigmatism (azimuth)
-      * 5: phase shift (not used for us)
-      * 6: correlation value
-      * 7: estimated resolution of fitting
-  * =*_ctf.txt= -- fitting summary for each micrograph
-  * =*_ctf.mrc= -- power spectra, experimental and fitted
-  * =*_ctf.out= -- screen output from CTFFIND4
-  * =*_ctf_avrot.pdf= -- 1D profiles, plotted, of experimental and fitted power spectra
-  * =*_ctf_avrot.txt= -- 1D profiles, as text
-
-** 4-Denoised
-
-  * =*_mic.mrc= -- Denoised, non-dose-weighted motion-corrected micrographs
-
-** 5-Tomo
-
-Each tilt series will generate its own subdirectory. The outputs will different depending on whether you computed the reconstruction using AreTomo (the default) or IMOD (using the =--batch_directive= flag).
-
-*AreTomo*
-
-  * =*.rawtlt= -- tilt angles, sorted from lowest (most negative) to highest
-  * =*.imod.txt= -- list of micrographs -- needed by IMOD
-  * =*_newstack.mrc= -- tilt-series micrographs, ordered from lowest angle (most negative) to highest
-  * =*_newstack.log= -- output from IMOD's newstack
-  * =*_newstack.aln= -- alignment parameters 
-  * =*_newstack.xf= -- other (??) parameters
-  * =*_aretomo.mrc= -- tomographic reconstruction
-  * =*_aretomo.log= -- screen output from AreTomo 
-
-*IMOD*
-
-/UNDER CONSTRUCTION/
-
-** Images
-
-*Central sections*
-
-In the *Images/Thumbnails* subdirectory, a central section will be saved in JPG format for each reconstruction. 
-
-{{ :computers:snartomo-slices.png?direct&400 | JPEG thumbnail }}
-
-*Dose-fitting*
-
-This functionality is only available for the PACE version of SNARTomo at the moment.
-
-In the *Images/Dosefit* subdirectory, the results of dose-fitting are plotted.
-
-{{ :computers:lam_ts_001_dose_fit.png?400 | Dose-fitting plot }}
-
-Color code:
-
-  - green: points passing minimum and residual criteria
-  - orange: points passing minimum criterion but not residual criteion
-  - blue: points below minimum threshold
-
-See the "Parameters" section above to see how to adjust these threshold parameters.
+See the /Outputs -> 5-Tomo/ section below for an example of the residual plot.
 
 *Contour-removal*
 

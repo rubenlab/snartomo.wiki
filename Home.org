@@ -1,5 +1,6 @@
 ** Changelog
 
+  * 2023-05-16 -- moved more parameters to snartomo.bashrc
   * 2023-02-28 -- added support for MRC and TIFF movies
   * 2022-12-09 -- posted on GitHub
   * 2022-11-28 -- added FrameCalc to generate MotionCor frames file
@@ -134,7 +135,7 @@ It is assumed that you have micrograph movies in EER, MRC, or TIFF format.
 
 *** Frame file
 
-/NEW! (2022-11-28)/ -- [[https://github.com/rubenlab/snartomo/wiki/SNARTomoFrameCalc][SNARTomoFrameCalc]] generates this file, given a few input parameters.
+[[https://github.com/rubenlab/snartomo/wiki/SNARTomoFrameCalc][SNARTomoFrameCalc]] generates this file, given a few input parameters.
 
 The frame file is *required only for EER files* during MotionCor2.
 

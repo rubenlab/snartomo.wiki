@@ -50,6 +50,7 @@ export JANNI_MODEL="/home/tapu/local/janni/gmodel_janni_20190703.h5"            
 export TOPAZ_ENV="topaz"                                                                       # TOPAZ conda environment
 export IMOD_BIN="/usr/local/IMOD/bin"                                                          # IMOD executable directory
 export ARETOMO_EXE="/home/tapu/local/aretomo/1.3.3/AreTomo_1.3.3_Cuda101_11212022"             # AreTomo executable
+export CP_EER_LOCAL="false"                                                                    # Copy EER file temporarily to local drive (useful for Falcon 4i data)
 export SNARTOMO_LOCAL="/tmp/${USER}"                                                           # Local directory for temporary EERs
 
 # Global parameters

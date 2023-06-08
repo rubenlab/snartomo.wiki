@@ -1,5 +1,6 @@
 * Changelog
 
+  * 2023-06-08 -- added deconvolution filter from IsoNet
   * 2023-05-16 -- moved more parameters to snartomo.bashrc
   * 2023-02-28 -- added support for MRC and TIFF movies
   * 2022-12-09 -- posted on GitHub
@@ -25,8 +26,9 @@ Denoising now tested and working using multiple GPUs.
 It is assumed that you have working versions of the following:
  * MotionCor2
  * CTFFIND4
- * Topaz or JANNI (if denoising, in their own conda environments), and 
+ * Topaz or JANNI (if denoising, in their own conda environments)
  * AreTomo and/or IMOD
+ * IsoNet (if applying deconvolution filter)
 
 A. Create conda environment
 
@@ -51,7 +53,8 @@ export TOPAZ_ENV="topaz"                                                        
 export IMOD_BIN="/usr/local/IMOD/bin"                                                          # IMOD executable directory
 export ARETOMO_EXE="/home/tapu/local/aretomo/1.3.3/AreTomo_1.3.3_Cuda101_11212022"             # AreTomo executable
 export CP_EER_LOCAL="false"                                                                    # Copy EER file temporarily to local drive (useful for Falcon 4i data)
-export SNARTOMO_LOCAL="/tmp/${USER}"                                                           # Local directory for temporary EERs
+export SNARTOMO_LOCAL="/tmp/SNARTomo-${USER}"                                                  # Local directory for temporary EERs
+export ISONET_ENV="isonet"                                                                     # IsoNet conda environment
 
 # Global parameters
 export SNARTOMO_VOLTAGE=300.0                                     # Acceleration voltage (kV) -- F20: 200, Krios: 300
@@ -107,6 +110,9 @@ export SNARTOMO_FLIPVOL=1                                         # (boolean) Fl
 export SNARTOMO_TRANSFILE=1                                       # (boolean) Generate IMOD XF files
 export SNARTOMO_ARETOMO_PATCH="0 0"                               # Number of patches in x & y (slows down alignment)
 export SNARTOMO_ARETOMO_TIME=30m                                  # Maximum duration, AreTomo sometimes hangs
+
+# IsoNet parameter
+export SNARTOMO_SNRFALLOFF=0.7                                    # Signal-to-noise falloff
 
 ##### YOU SHOULDN'T NEED TO MODIFY ANYTHING BELOW THIS LINE #####
 

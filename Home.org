@@ -1,5 +1,6 @@
 * Changelog
 
+  * 2023-06-23 -- added SNARTomoAnimate, which generates movies (MPEG, MP4, etc.) from MRC volumes/stacks
   * 2023-06-08 -- added deconvolution filter from IsoNet
   * 2023-05-16 -- moved more parameters to snartomo.bashrc
   * 2023-02-28 -- added support for MRC and TIFF movies

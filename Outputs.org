@@ -12,8 +12,9 @@ Grouped by directory
 
   * =commands.txt=
     * contains the command line(s) that were used for runs sent to this output directory
-    * If multiple run specified the same output directory, the command lines will be appended.
+    * If multiple runs specified the same output directory, the command lines will be appended.
     * useful for bookkeeping
+    * /NOTE:/ Quotes do NOT appear in this file (a BASH limitation). If you copy & paste a command from here, remember to restore them around space-delimited lists and around strings containing wild cards.
   * =settings.txt=
     * contains settings -- both user-specified and default -- for last run
     * also repeated at the top of the log file

@@ -2,39 +2,39 @@ SNARTomoAnimate makes movies from MRC files: either stacks or volumes.
 
 The general form of the command is:
 
-{{{snartomo-animate <volume_or_stack> <options>}}}
+`snartomo-animate <volume_or_stack> <options>`
 
-This script uses [[https://bio3d.colorado.edu/imod/]] and [[https://ffmpeg.org/]].
+This script uses [IMOD](https://bio3d.colorado.edu/imod/) and [FFmpeg](https://ffmpeg.org/).
 
-** Animate: Examples
+# Animate: Examples
 
-**Simple**
+## Simple
 
-{{{snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc}}}
+`snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc`
 
-**Downsample**
+## Downsample
 
-{{{snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin 2}}}
+`snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin 2`
 
 Volumes and even more so micrograph stacks are large, and the resulting full-size movies would be correspondingly large, both in terms of disk space and compared to normal display devices. For example, for 4096x4096 micrograph stacks, binning by a factor of 4 or 8 would be reasonable. For 3D reconstructions, which are often binned already, a factor of 2 or 4 would be OK.
 
-**Middle images**
+## Central images
 
-{{{snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin=2 --range 100}}}
+`snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin=2 --range 100`
 
-When animating either tilt series or slices through tomograms, the first and last images are often not interesting. A single parameter "N" following the =--range= flag will select the middle N images.
+When animating either tilt series or slices through tomograms, the first and last images are often not interesting. A single parameter "N" following the `--range` flag will select the central N images.
 
-**Specific range of images**
+## Specific range of images
 
-{{{snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin=2 --range "201 334"}}}
+`snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin=2 --range "201 334"`
 
-Two space-delimited parameters following the =--range= flag, surround by quotes (single or double), will select only that range of images.
+Two space-delimited parameters following the `--range` flag, surround by quotes (single or double), will select only that range of images.
 
-**Enhance contrast**
+## Enhance contrast
 
-{{{snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin=2 --options=brightness=-0.5:contrast=3}}}
+`snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin=2 --options=brightness=-0.5:contrast=3`
 
-The default contrast may be low, so the contrast can be modulated by FFmpeg with the {{{--options}}} flag.
+The default contrast may be low, so the contrast can be modulated by FFmpeg with the `--options` flag.
 
 In the example below, the following options have been used:
   * brightness -> -0.5, which can range from -1 to +1
@@ -46,14 +46,15 @@ If multiple parameters are set, they are delimited by colons, like in the exampl
 
 A full description of the filter options can be found at [[https://ffmpeg.org/ffmpeg-filters.html#eq]].
 
-** Animate: Settings
+# Animate: Settings
 
 | Flag         | Type | Default                | Description |
+| :----------- | :--- | :--------------------- | :---------- |
 | --bin        | INT  | 1                      | Downsampling factor |
 | --output     | ANY  | None                   | Output filename stem (w/o extension, default->stem of input) |
 | --axis       | ANY  | None                   | Axis to animate (stack -> 'z', volume default -> shortest axis) |
 | --range      | ANY  | None                   | Range of images (single value for central N, quoted & space-delimited for first+last) |
-| --options    | ANY  | None                   | [[https://ffmpeg.org/ffmpeg-filters.html#eq]], see example above |
+| --options    | ANY  | None                   | For complete options see [FFmpeg.org](https://ffmpeg.org/ffmpeg-filters.html#eq), see example above |
 | --fps        | INT  | 25                     | Frames per second |
 | --bps        | ANY  | None                   | Bit rate, bits per second (default -> automatic) |
 | --verbosity  | INT  | 2                      | Verbosity level (0..4) |

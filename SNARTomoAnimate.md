@@ -4,7 +4,7 @@ The general form of the command is:
 
 `snartomo-animate <volume_or_stack> <options>`
 
-This script uses [IMOD](https://bio3d.colorado.edu/imod/) and [FFmpeg](https://ffmpeg.org/).
+This script uses the image-processing package [IMOD](https://bio3d.colorado.edu/imod/) and the multimedia package [FFmpeg](https://ffmpeg.org/).
 
 # Animate: Examples
 
@@ -16,7 +16,7 @@ This script uses [IMOD](https://bio3d.colorado.edu/imod/) and [FFmpeg](https://f
 
 `snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin 2`
 
-Volumes and even more so micrograph stacks are large, and the resulting full-size movies would be correspondingly large, both in terms of disk space and compared to normal display devices. For example, for 4096x4096 micrograph stacks, binning by a factor of 4 or 8 would be reasonable. For 3D reconstructions, which are often binned already, a factor of 2 or 4 would be OK.
+Volumes and even more so micrograph stacks are large, and the resulting full-size movies would be correspondingly large, both in terms of disk space and in resolution compared to typical display devices. For example, for 4096x4096 micrograph stacks, binning by a factor of 4 or 8 would be reasonable. For 3D reconstructions, which are often binned already, a factor of 2 or 4 could be OK. The final dimensions of the movie will be displayed on the screen upon execution.
 
 ### Central images
 
@@ -40,7 +40,9 @@ In the example below, the following options have been used:
   * brightness -> -0.5, which can range from -1 to +1
   * contrast -> 3, which can range from -1000 to +1000
 
-If multiple parameters are set, they are delimited by colons, like in the example above.
+Trial and error may be required. If multiple parameters are set, they are delimited by colons, like in the example above.
+
+_ADVANCED_: Rather than run `snartomo-animate` repeatedly, you could simply run FFMPEG's `ffplay -vf eq=<options>` on the unfiltered movie with the options that you want to test.
 
 [[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/264311971-ef22949a-bae5-481b-bc72-951e9606da01.png]]
 

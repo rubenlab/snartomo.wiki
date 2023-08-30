@@ -54,7 +54,7 @@ A full description of the filter options can be found at [[https://ffmpeg.org/ff
 | :----------- | :--- | :--------------------- | :---------- |
 | --bin        | INT  | 1                      | Downsampling factor |
 | --output     | ANY  | None                   | Output filename stem (w/o extension, default->stem of input) |
-| --axis       | ANY  | None                   | Axis to animate (stack -> 'z', volume default -> shortest axis) |
+| --axis       | ANY  | None                   | Axis to animate (stack default -> 'z', volume default -> shortest axis) |
 | --range      | ANY  | None                   | Range of images (single value for central N, quoted & space-delimited for first+last) |
 | --options    | ANY  | None                   | For complete options see [FFmpeg.org](https://ffmpeg.org/ffmpeg-filters.html#eq), see example above |
 | --fps        | INT  | 25                     | Frames per second |

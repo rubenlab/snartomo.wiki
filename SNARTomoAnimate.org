@@ -2,7 +2,9 @@ SNARTomoAnimate makes movies from MRC files: either stacks or volumes.
 
 The general form of the command is:
 
-=snartomo-animate <volume_or_stack> <options>=
+#+BEGIN_QUOTE
+snartomo-animate <volume_or_stack> <options>
+#+END_QUOTE
 
 This script uses the multimedia-editing package [[https://ffmpeg.org/][FFmpeg]].
 

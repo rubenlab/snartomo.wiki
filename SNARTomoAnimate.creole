@@ -6,8 +6,6 @@ The general form of the command is:
 
 This script uses [[https://bio3d.colorado.edu/imod/]] and [[https://ffmpeg.org/]].
 
-This script uses [[https://bio3d.colorado.edu/imod/|]] and [[https://ffmpeg.org/|]].
-
 ** Animate: Examples
 
 **Simple**

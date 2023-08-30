@@ -188,13 +188,13 @@ Root name for each tomogram is assumed here to be called "TOMO_ROOT".
 
 In the *Images/Thumbnails* subdirectory, a central section will be saved in JPG format for each reconstruction. 
 
-{{ :computers:snartomo-slices.png?direct&400 | JPEG thumbnail }}
+[[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/264295803-4f49820a-7759-423d-8696-e273c5b5b1ca.png]]
 
-*Dose-fitting*
+*DoseDiscriminator*
 
 In the *Images/Dosefit* subdirectory, the results of dose-fitting are plotted.
 
-{{ :computers:lam_ts_001_dose_fit.png?400 | Dose-fitting plot }}
+[[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/264296446-3be394e8-200b-4577-a172-1e3ed03eb95c.png]]
 
 Color code:
 

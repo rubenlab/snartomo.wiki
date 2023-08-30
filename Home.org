@@ -282,3 +282,7 @@ The horizontal line represents the cutoff.
 *SNARTomoFrameCalc*
 
 [[https://github.com/rubenlab/snartomo/wiki/SNARTomoFrameCalc][SNARTomoFrameCalc]] generates a MotionCor2 frames file for EERs. 
+
+*SNARTomoAnimate*
+
+[[https://github.com/rubenlab/snartomo/wiki/SNARTomoAnimate][SNARTomoAnimate]] generates movies from MRC stacks.

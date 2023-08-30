@@ -1,5 +1,6 @@
 * Changelog
 
+  * 2023-08-30 -- added SNARTomoAnimate documentation
   * 2023-07-05 -- PACE version writes temporary files to shared memory
   * 2023-06-23 -- added SNARTomoAnimate, which generates movies (MPEG, MP4, etc.) from MRC volumes/stacks
   * 2023-06-08 -- added deconvolution filter from IsoNet
@@ -81,7 +82,7 @@ export SNARTOMO_MC2_PATCH="0 0"                                   # number of pa
 export SNARTOMO_CTF_SLOTS=2                                       # Maximum number of CTFFIND4 processes to run concurrently (PACE only)
 export SNARTOMO_CTF_CS=2.7                                        # Spherical aberration (mm) -- F20: 2.0, Krios: 2.7
 export SNARTOMO_AC=0.07                                           # Amplitude contrast: 0.07-0.1 for cryo data, 0.14-0.2 for neg.stain data
-export SNARTOMO_CTF_BOXSIZE=512                                   # Box size
+export SNARTOMO_CTF_BOXSIZE=512                                   # Box size, pixels
 export SNARTOMO_CTF_RESLO=30.0                                    # (Angstroms) Low resolution limit for CTF fitting
 export SNARTOMO_CTF_RESHI=9.0                                     # (Angstroms) High resolution limit for CTF fitting
 export SNARTOMO_CTF_DFLO=30000.0                                  # (Angstroms) Minimal defocus value to consider during fitting
@@ -251,7 +252,7 @@ Since the dose can vary considerably, the thresholds are given as a fraction of 
 
 For eTomo reconstructions, the routine for removing bad contours is called "Ruotnocon" (reverse of "no contour"). Contours are removed on the basis of high residuals. The following is an extreme example:
 
-{{ :computers:contours-1-before-after.png?600 | Before and after }}
+[[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/264343980-2751758a-17cd-491c-885d-a3fdfe2daf36.png]]
 
 Ruotnocon is controlled with the following parameters:
 
@@ -264,7 +265,7 @@ See the /Outputs -> 5-Tomo/ section below for an example of the residual plot.
 
 A plot of the sorted residuals can be found in *Images/Contours*:
 
-{{ :computers:contours-2-plot.png?400 | Residual plot }}
+[[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/264343854-aa0d5e4e-e065-48a9-b59a-88c8706a3173.png]]
 
 The horizontal line represents the cutoff.
 

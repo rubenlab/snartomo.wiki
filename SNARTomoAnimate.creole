@@ -4,7 +4,7 @@ The general form of the command is:
 
 {{{snartomo-animate <volume_or_stack> <options>}}}
 
-This script uses image-processing package [[https://bio3d.colorado.edu/imod/|IMOD]] the multimedia-editing package [[https://ffmpeg.org/|FFmpeg]].
+This script uses [[https://bio3d.colorado.edu/imod/]] and [[https://ffmpeg.org/]].
 
 ** Animate: Examples
 
@@ -44,7 +44,7 @@ If multiple parameters are set, they are delimited by colons, like in the exampl
 
 [[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/264311971-ef22949a-bae5-481b-bc72-951e9606da01.png]]
 
-A full description of the filter options can be found at [[https://ffmpeg.org/ffmpeg-filters.html#eq|FFmpeg.org]].
+A full description of the filter options can be found at [[https://ffmpeg.org/ffmpeg-filters.html#eq]].
 
 ** Animate: Settings
 
@@ -53,7 +53,7 @@ A full description of the filter options can be found at [[https://ffmpeg.org/ff
 | --output     | ANY  | None                   | Output filename stem (w/o extension, default->stem of input) |
 | --axis       | ANY  | None                   | Axis to animate (stack -> 'z', volume default -> shortest axis) |
 | --range      | ANY  | None                   | Range of images (single value for central N, quoted & space-delimited for first+last) |
-| --options    | ANY  | None                   | [[https://ffmpeg.org/ffmpeg-filters.html#eq|FFmpeg.org]], see example above |
+| --options    | ANY  | None                   | [[https://ffmpeg.org/ffmpeg-filters.html#eq]], see example above |
 | --fps        | INT  | 25                     | Frames per second |
 | --bps        | ANY  | None                   | Bit rate, bits per second (default -> automatic) |
 | --verbosity  | INT  | 2                      | Verbosity level (0..4) |

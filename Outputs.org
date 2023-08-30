@@ -194,7 +194,7 @@ In the *Images/Thumbnails* subdirectory, a central section will be saved in JPG 
 
 In the *Images/Dosefit* subdirectory, the results of dose-fitting are plotted.
 
-[[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/264296446-3be394e8-200b-4577-a172-1e3ed03eb95c.png]]
+[[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/264302921-ae527c8a-542a-4409-9ff5-afab2ce1d99d.png]]
 
 Color code:
 

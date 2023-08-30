@@ -42,7 +42,7 @@ In the example below, the following options have been used:
 
 Trial and error may be required. If multiple parameters are set, they are delimited by colons, like in the example above.
 
-_ADVANCED_: Rather than run `snartomo-animate` repeatedly, you could simply run FFMPEG's `ffplay -vf eq=<options>` on the unfiltered movie with the options that you want to test.
+_ADVANCED_: Rather than run `snartomo-animate` repeatedly with different filter options, you could simply run FFMPEG's `ffplay -vf eq=<options>` on the unfiltered movie with the options that you want to test.
 
 [[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/264311971-ef22949a-bae5-481b-bc72-951e9606da01.png]]
 

@@ -1,5 +1,6 @@
 * Changelog
 
+  * 2023-09-14 -- added SNARTomoEERMerge documentation
   * 2023-08-30 -- added SNARTomoAnimate documentation
   * 2023-07-05 -- PACE version writes temporary files to shared memory
   * 2023-06-23 -- added SNARTomoAnimate, which generates movies (MPEG, MP4, etc.) from MRC volumes/stacks
@@ -32,6 +33,7 @@ It is assumed that you have working versions of the following:
  * Topaz or JANNI (if denoising, in their own conda environments)
  * AreTomo and/or IMOD
  * IsoNet (if applying deconvolution filter)
+ * RELION (if compressing EERs)
 
 A. Create conda environment
 
@@ -286,3 +288,7 @@ The horizontal line represents the cutoff.
 *SNARTomoAnimate*
 
 [[https://github.com/rubenlab/snartomo/wiki/SNARTomoAnimate][SNARTomoAnimate]] generates movies from MRC stacks.
+
+*SNARTomoEERMerge*
+
+[[https://github.com/rubenlab/snartomo/wiki/SNARTomoEERMerge][SNARTomoEERMerge]] compresses EER files.

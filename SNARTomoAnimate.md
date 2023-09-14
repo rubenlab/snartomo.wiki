@@ -30,6 +30,14 @@ When animating either tilt series or slices through tomograms, the first and las
 
 Two space-delimited parameters following the `--range` flag, surround by quotes (single or double), will select only that range of images.
 
+### Back and forth
+
+You may wish to play the movie forwards and then backwards. To do so, add the `--zigzag` flag:
+
+`snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin=2 --zigzag`
+
+_NOTE:_ Some video players such as VLC can loop videos, which may also be helpful.
+
 ### Enhance contrast
 
 `snartomo-animate PN17_ctrl_grid1_lam10_ts_011_newstack_full_rec_deconv.mrc --bin=2 --options=brightness=-0.5:contrast=3`
@@ -50,16 +58,16 @@ A full description of the filter options can be found at [[https://ffmpeg.org/ff
 
 # Animate: Settings
 
-| Flag         | Type | Default                | Description |
-| :----------- | :--- | :--------------------- | :---------- |
-| --bin        | INT  | 1                      | Downsampling factor |
-| --output     | ANY  | None                   | Output filename stem (w/o extension, default->stem of input) |
-| --axis       | ANY  | None                   | Axis to animate (stack default -> 'z', volume default -> shortest axis) |
-| --range      | ANY  | None                   | Range of images (single value for central N, quoted & space-delimited for first+last) |
-| --options    | ANY  | None                   | For complete options see [FFmpeg.org](https://ffmpeg.org/ffmpeg-filters.html#eq), see example above |
-| --fps        | INT  | 25                     | Frames per second |
-| --bps        | ANY  | None                   | Bit rate, bits per second (default -> automatic) |
-| --verbosity  | INT  | 2                      | Verbosity level (0..4) |
-| --save_imgs  | BOOL | False                  | Flag to save intermediate images |
-| --imod_dir   | ANY  | set in snartomo.bashrc | IMOD executable directory |
-| --temp_local | ANY  | set in snartomo.bashrc | Directory for temporary files |
+| Flag           | Type | Default                | Description |
+| :------------- | :--- | :--------------------- | :---------- |
+| `--bin`        | INT  | 1                      | Downsampling factor |
+| `--output`     | ANY  | None                   | Output filename stem (w/o extension, default->stem of input) |
+| `--axis`       | ANY  | None                   | Axis to animate (stack default -> 'z', volume default -> shortest axis) |
+| `--range`      | ANY  | None                   | Range of images (single value for central N, quoted & space-delimited for first+last) |
+| `--options`    | ANY  | None                   | For complete options see [FFmpeg.org](https://ffmpeg.org/ffmpeg-filters.html#eq), see example above |
+| `--fps`        | INT  | 25                     | Frames per second |
+| `--bps`        | ANY  | None                   | Bit rate, bits per second (default -> automatic) |
+| `--verbosity`  | INT  | 2                      | Verbosity level (0..4) |
+| `--save_imgs`  | BOOL | False                  | Flag to save intermediate images |
+| `--imod_dir`   | ANY  | set in snartomo.bashrc | IMOD executable directory |
+| `--temp_local` | ANY  | set in snartomo.bashrc | Directory for temporary files |

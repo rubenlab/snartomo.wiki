@@ -45,4 +45,4 @@ EERMerge requires one or more EER files as input (except for the help command, t
 | `--temp_local`   | ANY   | set in snartomo.bashrc | Directory to copy EER files locally |
 | `--imod_dir`     | ANY   | set in snartomo.bashrc | IMOD executable directory |
 | `--testing`      | BOOL  | false                  | Testing flag |
-| `--testing`      | BOOL  | false                  | Debugging flag |
+| `--debug`        | BOOL  | false                  | Debugging flag |

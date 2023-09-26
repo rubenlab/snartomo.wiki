@@ -35,7 +35,7 @@ EERMerge requires one or more EER files as input (except for the help command, t
 | `--grouping`     | INT   | None                   | Number of EER frames to merge |
 | `--frame_file`   | ANY   | motioncor-frame.txt    | Input MotionCor2 frame file |
 | `--max_mic_dose` | INT   | 50                     | Maximum electron dose (e/A2) above which a warning will be printed |
-| `--outdir`       | ANY   | EERMerge               | Output directory |
+| `--tifdir`       | ANY   | EERMerge               | Output directory |
 | `--verbosity`    | INT   | 4                      | Verbosity level (0..6) |
 | `--min_frames`   | INT   | set in snartomo.bashrc | Minimum number of frames before printing warning |
 | `--max_frames`   | INT   | set in snartomo.bashrc | Maximum number of frames before printing warning |

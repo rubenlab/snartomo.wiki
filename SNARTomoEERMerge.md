@@ -8,7 +8,7 @@ EER files are huge, on the order of hundreds of megabytes, and the EER files for
 
 The general form of the command is:
 
-`snartomo-eermerge <file*.eer> --grouping=<number_of_eer_frames_to_merge> <options>`
+`snartomo-eermerge --eers "<files*.eer>" --grouping=<number_of_eer_frames_to_merge> <options>`
 
 This script uses RELION's `relion_convert_to_tiff` program, and thus assumes that [RELION](https://github.com/3dem/relion) is in your $PATH.
 
@@ -16,11 +16,15 @@ This script uses RELION's `relion_convert_to_tiff` program, and thus assumes tha
 
 ### Simple
 
-`snartomo-eermerge frames/*.eer --grouping=16`
+`snartomo-eermerge --eers "frames/*.eer" --grouping=16 `
 
-Unlike other SNARTomo commands, no flag is needed for the EER files, and quotes are not needed around the wild-card-containing string. (No optional parameters contain spaces at the moment, or else quotes would be required.)
+If not than one EER file is provided, then they must be enclosed in quotes (single or double).
 
 Currently, the `--grouping` parameter, which represents the number of EER frames to merge, is required. A sanity check is performed to see if your settings for reasonable. For example, if you grouped more EER frames than during MotionCor2 (as evidenced by the required MotionCor2 frames file), the script will not proceed. (Otherwise, the resulting TIFF file will be sample worse than internally to during motion-correction, thus equivalent results could no longer be guaranteed.)
+
+A MotionCor2 frame file is required. If the default filename "motioncor-frame.txt" is not used, then it must be provided, that is:
+
+`snartomo-eermerge --eers "frames/*.eer" --grouping=16 --frame_file motioncor-frame.txt `
 
 ### Falcon 4i EERs
 
@@ -30,10 +34,16 @@ Reading Falcon 4i EER files from a network-mounted disk can be slow (seconds to 
 
 EERMerge requires one or more EER files as input (except for the help command, triggered by `--help` or `-h`).
 
+**Required parameters**
 | Flag             | Type  | Default                | Description |
 | :--------------- | :---- | :--------------------- | :---------- |
+| `--eers`         | ANY   | None                   | EER files (more than one -> must be enclosed in quotes) |
 | `--grouping`     | INT   | None                   | Number of EER frames to merge |
 | `--frame_file`   | ANY   | motioncor-frame.txt    | Input MotionCor2 frame file |
+
+**Optional parameters**
+| Flag             | Type  | Default                | Description |
+| :--------------- | :---- | :--------------------- | :---------- |
 | `--max_mic_dose` | INT   | 50                     | Maximum electron dose (e/A2) above which a warning will be printed |
 | `--tifdir`       | ANY   | EERMerge               | Output directory |
 | `--verbosity`    | INT   | 4                      | Verbosity level (0..6) |

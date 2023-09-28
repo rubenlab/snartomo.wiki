@@ -12,7 +12,7 @@ The general form of the command is:
 
 This script uses RELION's `relion_convert_to_tiff` program, and thus assumes that [RELION](https://github.com/3dem/relion) is in your $PATH.
 
-# EERMerge: Example
+# EERMerge: Examples
 
 ### Simple
 

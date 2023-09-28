@@ -26,6 +26,14 @@ A MotionCor2 frame file is required. If the default filename "motioncor-frame.tx
 
 `snartomo-eermerge --eers "frames/*.eer" --grouping=16 --frame_file motioncor-frame.txt `
 
+### Progress bar
+
+The flag `--progress` will show a progress bar instead of information about each micrograph. For example:
+
+`snartomo-eermerge --eers "frames/*.eer" --grouping=16 --progress`
+
+The `--progress` flag is equivalent to `--verbosity=2`, but the former will be easier to remember.
+
 ### Falcon 4i EERs
 
 Reading Falcon 4i EER files from a network-mounted disk can be slow (seconds to tens of seconds), so EERMerge employs a trick used by other SNARTomo commands: to temporarily copy the EER file locally.  
@@ -44,9 +52,11 @@ EERMerge requires one or more EER files as input (except for the help command, t
 **Optional parameters**
 | Flag             | Type  | Default                | Description |
 | :--------------- | :---- | :--------------------- | :---------- |
-| `--max_mic_dose` | INT   | 50                     | Maximum electron dose (e/A2) above which a warning will be printed |
 | `--tifdir`       | ANY   | EERMerge               | Output directory |
 | `--verbosity`    | INT   | 4                      | Verbosity level (0..6) |
+| `--progress`     | BOOL  | false                  | Flag show progress bar (equivalent to '--verbosity=2') |
+| `--log`          | ANY   | log-eermerge.txt       | Output log file (not used in testing mode) |
+| `--max_mic_dose` | INT   | 50                     | Maximum electron dose (e/A2) above which a warning will be printed |
 | `--min_frames`   | INT   | set in snartomo.bashrc | Minimum number of frames before printing warning |
 | `--max_frames`   | INT   | set in snartomo.bashrc | Maximum number of frames before printing warning |
 | `--eer_local`    | BOOL  | set in snartomo.bashrc | Flag to copy EER files locally temporarily |

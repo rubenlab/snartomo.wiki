@@ -54,7 +54,7 @@ EERMerge requires one or more EER files as input (except for the help command, t
 | :--------------- | :---- | :--------------------- | :---------- |
 | `--tifdir`       | ANY   | EERMerge               | Output directory |
 | `--verbosity`    | INT   | 4                      | Verbosity level (0..6) |
-| `--progress`     | BOOL  | false                  | Flag show progress bar (equivalent to '--verbosity=2') |
+| `--progress`     | BOOL  | false                  | Flag show progress bar (equivalent to `--verbosity=2`) |
 | `--log`          | ANY   | log-eermerge.txt       | Output log file (not used in testing mode) |
 | `--max_mic_dose` | INT   | 50                     | Maximum electron dose (e/A2) above which a warning will be printed |
 | `--min_frames`   | INT   | set in snartomo.bashrc | Minimum number of frames before printing warning |

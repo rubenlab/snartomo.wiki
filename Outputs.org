@@ -112,8 +112,7 @@ For each tilt series, a new subdirectory will be created. In each such subdirect
 
 Root name for each tomogram is assumed here to be called "TOMO_ROOT".
 
- * =TOMO_ROOT_orig.mrc.mdoc= -- MDOC containing all images (before dose-fitting)
- * =TOMO_ROOT_newstack.mrc= -- original tilt-series stack
+ * =*.mrc.mdoc.orig= -- MDOC containing all images (before dose-fitting)
  * =SUMMARY_CTF.txt= -- CTFFIND4 parameters for micrographs in current tilt series
  * =TOMO_ROOT_ctfs.txt= -- list of CTFFIND4 power spectra, in format needed for =newstack= command
  * =TOMO_ROOT_ctfstack.mrcs= -- MRC stack of CTFFIND4 power spectra
@@ -123,7 +122,8 @@ Root name for each tomogram is assumed here to be called "TOMO_ROOT".
  * =TOMO_ROOT_newstack.rawtlt= -- tilt angles, sorted from most negative to most positive
  * =TOMO_ROOT_goodangles.txt= -- indices for retained micrographs, sorted by tilt angle (most negative to most positive)
  * =TOMO_ROOT_mcorr.txt= -- list of retained unfiltered micrographs, in format needed for =newstack= command
- * =TOMO_ROOT_denoise.txt= -- list of retained denoised micrographs, in format needed for =newstack= command
+ * =TOMO_ROOT_denoise.txt= -- list of retained denoised micrographs (optional), in format needed for =newstack= command
+ * =TOMO_ROOT_newstack.mrc= -- original tilt-series stack
  * =TOMO_ROOT_newstack.log= -- screen output of =newstack=
  * =batchDirective.adoc= -- copy of input batch directive
  * =TOMO_ROOT_newstack_preali.mrc= -- unaligned tilt series, downsampled

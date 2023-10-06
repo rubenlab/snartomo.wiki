@@ -39,12 +39,16 @@ This directory is only used with SNARTomoPACE.
   * =log-heat.txt= -- Log of GPU temperature
   * =plot-heat.gnu= -- Plot of GPU temperature: =gnuplot --persist plot-heat.gnu=
 
-** 1-Movies
+** 0-Movies
 
 This directory is only used with SNARTomoClassic.
 
   * Movie files will be moved here. Moving the files was the easiest way to keep track of which files have been processed already.
   * If you need to resume a SNARTomoClassic run, add the flag =--restore_movies=. SNARTomo will move the movies back to the input directory so that it can assign them to their respective tilt series. (MotionCor2 and CTFFIND4 will not be re-executed.)
+
+** 1-Compressed
+
+  * =*.tif= -- EERs optionally compressed into TIFF format (refer to the =--grouping= parameter for more information)
 
 ** 2-MotionCor2
 
@@ -109,18 +113,24 @@ For each tilt series, a new subdirectory will be created. In each such subdirect
 Root name for each tomogram is assumed here to be called "TOMO_ROOT".
 
  * =TOMO_ROOT_orig.mrc.mdoc= -- MDOC containing all images (before dose-fitting)
+ * =TOMO_ROOT_newstack.mrc= -- original tilt-series stack
+ * =SUMMARY_CTF.txt= -- CTFFIND4 parameters for micrographs in current tilt series
+ * =TOMO_ROOT_ctfs.txt= -- list of CTFFIND4 power spectra, in format needed for =newstack= command
+ * =TOMO_ROOT_ctfstack.mrcs= -- MRC stack of CTFFIND4 power spectra
  * =TOMO_ROOT.mrc.mdoc= -- MDOC containing retained images (after dose-fitting)
  * =TOMO_ROOT_dose.txt= -- dose for each micrograph in tilt series, as reported in MDOC file
  * =TOMO_ROOT_dosefit.log= -- summary of dose-fitting, including residuals, and whether micrograph was removed
- * =SUMMARY_CTF.txt= -- CTFFIND4 parameters for micrographs in current tilt series
  * =TOMO_ROOT_newstack.rawtlt= -- tilt angles, sorted from most negative to most positive
  * =TOMO_ROOT_goodangles.txt= -- indices for retained micrographs, sorted by tilt angle (most negative to most positive)
  * =TOMO_ROOT_mcorr.txt= -- list of retained unfiltered micrographs, in format needed for =newstack= command
  * =TOMO_ROOT_denoise.txt= -- list of retained denoised micrographs, in format needed for =newstack= command
- * =TOMO_ROOT_ctfs.txt= -- list of CTFFIND4 power spectra, in format needed for =newstack= command
- * =TOMO_ROOT_newstack.log= screen output of =newstack=
- * =TOMO_ROOT_ctfstack.mrcs= -- MRC stack of CTFFIND4 power spectra
+ * =TOMO_ROOT_newstack.log= -- screen output of =newstack=
  * =batchDirective.adoc= -- copy of input batch directive
+ * =TOMO_ROOT_newstack_preali.mrc= -- unaligned tilt series, downsampled
+ * =TOMO_ROOT_newstack_ali.mrc= -- tilt series, downsampled and aligned, tilt axis vertical
+ * =TOMO_ROOT_newstack_rec.mrc= -- 3D reconstruction, reoriented
+ * =TOMO_ROOT_newstack_full_rec_slice.mrc= -- central slice through reconstruction
+ * =TOMO_ROOT_newstack_full_rec_slice_norm.jpg= -- central slice through reconstruction, normalized, JPEG format
  * =etomo_out.log=
  * =etomo_err.log=
  * =ctfplotter.com=
@@ -133,7 +143,6 @@ Root name for each tomogram is assumed here to be called "TOMO_ROOT".
  * =mtffilter.com=
  * =tomopitch.com=
  * =sample.com=
- * =TOMO_ROOT_newstack.mrc=
  * =TOMO_ROOT_newstack_peak.mod=
  * =eraser.log=
  * =TOMO_ROOT_newstack_fixed.st.stats.log=
@@ -142,7 +151,6 @@ Root name for each tomogram is assumed here to be called "TOMO_ROOT".
  * =xcorr.log=
  * =TOMO_ROOT_newstack.prexf=
  * =TOMO_ROOT_newstack.prexg=
- * =TOMO_ROOT_newstack_preali.mrc=
  * =prenewst.log=
  * =xcorr_pt.com=
  * =origcoms=
@@ -171,7 +179,6 @@ Root name for each tomogram is assumed here to be called "TOMO_ROOT".
  * =taBeamtilt.log=
  * =taRobust.log=
  * =newst.com=
- * =TOMO_ROOT_newstack_ali.mrc=
  * =newst.log=
  * =tilt.com=
  * =TOMO_ROOT_newstack_full_rec.mrc=
@@ -179,7 +186,6 @@ Root name for each tomogram is assumed here to be called "TOMO_ROOT".
  * =processchunks.out=
  * =TOMO_ROOT_newstack.edf=
  * =batchruntomo.log=
- * =TOMO_ROOT_newstack_full_rec_slice.mrc=
  * =trimvol.log=
 
 ** Images

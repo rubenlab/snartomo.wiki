@@ -30,14 +30,15 @@ Denoising now tested and working using multiple GPUs.
 It is assumed that you have working versions of the following:
  * MotionCor2
  * CTFFIND4
+ * IMOD
  * Topaz or JANNI (if denoising, in their own conda environments)
- * AreTomo and/or IMOD
+ * AreTomo (unless using IMOD's eTomo exclusively)
  * IsoNet (if applying deconvolution filter)
  * RELION (if compressing EERs)
 
 A. Create conda environment
 
-=conda create --name snartomo python=3.7 matplotlib scipy tqdm --yes=
+=conda create --name snartomo python=3.7 matplotlib scipy tqdm mrcfile --channel conda-forge --yes=
 
 B. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. For example:
 

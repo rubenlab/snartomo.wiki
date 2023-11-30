@@ -1,5 +1,6 @@
 * Changelog
 
+  * 2023-11-30 -- added SNARTomoHeatwave documentation
   * 2023-09-14 -- added SNARTomoEERMerge documentation
   * 2023-08-30 -- added SNARTomoAnimate documentation
   * 2023-07-05 -- PACE version writes temporary files to shared memory
@@ -233,9 +234,9 @@ SNARTomo checks whether the Topaz executable is available (that is, whether it i
 
 ** Dose-fitting
 
-This functionality is only available for the PACE version of SNARTomo at the moment.
+This functionality requires MDOCs.
 
-{{ :computers:lam_ts_001_dose_fit.png?400 | Dose-fitting plot }}
+[[https://github-production-user-asset-6210df.s3.amazonaws.com/12241752/286963178-4ab9543b-3ef4-47ca-8b96-78a53593ed0f.png]]
 
 See the /Outputs/ section below for the color code.
 
@@ -281,6 +282,8 @@ The horizontal line represents the cutoff.
 *SNARTomoClassic*
 
 [[https://github.com/rubenlab/snartomo/wiki/SNARTomoClassic][SNARTomoClassic]] is the non-PACE version of SNARTomo. Since the images are collected at a lower rate, a single GPU is sufficient to keep up.
+
+[[https://github.com/rubenlab/snartomo/wiki/SNARTomoHeatwave][SNARTomoHeatwave]] is the graphical browser for visualization and curation of SNARTomo output.
 
 *SNARTomoFrameCalc*
 

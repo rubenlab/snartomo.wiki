@@ -165,3 +165,19 @@ The following programs are used for display from the GUI.
 |----------------+-------+------------------------+-------------|
 | =--imod_bin=   | ANY   | set in snartomo.bashrc | IMOD binary directory (only needed if not in $PATH) |
 | =--img_viewer= | ANY   | display                | Image-viewer executable |
+
+** Troubleshooting
+
+*libGL error: MESA-LOADER: failed to open iris*
+
+If you get a warning of the form =libGL error: MESA-LOADER: failed to open iris=, follow this suggestion from [[https://stackoverflow.com/a/72200748][StackOverflow]].
+
+First, find the file "libstdc++.so.6" with the following command:
+
+=find / -name libstdc++.so.6 2>/dev/null=
+
+Then, assuming this file is found at "/usr/lib/x86_64-linux-gnu/libstdc++.so.6", enter the following:
+
+=export LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6=
+
+If this solution makes the warning go away, add this line to your "snartomo.bashrc" so that you don't have to enter it every time.

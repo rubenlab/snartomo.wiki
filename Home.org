@@ -37,11 +37,17 @@ It is assumed that you have working versions of the following:
  * IsoNet (if applying deconvolution filter)
  * RELION (if compressing EERs)
 
-A. Create conda environment
+A. Create and activate conda environment
 
 =conda create --name snartomo python=3.7 matplotlib scipy tqdm mrcfile --channel conda-forge --yes=
 
-B. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. For example:
+=conda activate snartomo=
+
+B. Clone repository
+
+=git clone https://github.com/rubenlab/snartomo.git=
+
+C. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. For example:
 
 #+BEGIN_EXAMPLE
 #!/bin/bash

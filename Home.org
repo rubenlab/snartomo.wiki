@@ -36,6 +36,7 @@ It is assumed that you have working versions of the following:
  * AreTomo (unless using IMOD's eTomo exclusively)
  * IsoNet (if applying deconvolution filter)
  * RELION (if compressing EERs)
+ * ffmpeg (if animating MRCs)
 
 A. Create and activate conda environment
 

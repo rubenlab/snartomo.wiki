@@ -40,7 +40,7 @@ It is assumed that you have working versions of the following:
 
 A. Create and activate conda environment
 
-=conda create --name snartomo python=3.7 matplotlib scipy tqdm mrcfile --channel conda-forge --yes=
+=conda create --name snartomo python=3.7 matplotlib scipy tqdm mrcfile gnuplot pyqt pillow --channel conda-forge --yes=
 
 =conda activate snartomo=
 

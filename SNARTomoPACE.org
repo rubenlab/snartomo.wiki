@@ -4,9 +4,15 @@ Data collection is much faster, and is organized differently, compared to typica
 
 ** Quick Start
 
-An example of usage is:
+In a simple use case, we will provide one or more target files, *not* in on-the-fly mode, and accept all default values.
 
-=snartomo-pace --target_files "target_file*.txt" --gain_file gain_reference --frame_file motioncor_frame_file --eer_dir frames/ --live --last_tilt last_tilt_angle=
+=snartomo-pace --target_files "target_file*.txt" --gain_file gain_reference --eer_dir frames/=
+
+  * Either target files or MDOC files must be provided.
+  * Either a gain file must be provided or the flag =--no_gain= must be supplied.
+  * A directory containing EERs, MRCs, or TIFFs must be provided. If micrographs are in EER format, a gain reference must be provided.
+
+SNARTomo will warn you if there is information that you failed to provide. 
 
 More detailed usage will be described below.
 
@@ -20,7 +26,7 @@ To briefly summarize how SNARTomoPACE works, it reads the target file, and deter
 
 Note that if multiple target files are specified, they must be enclosed in quotes. Conversely, quotes are not requires around a single target file.
 
-Alternatively, you can provide a single MDOC file, using the flag =--mdoc_file==
+Alternatively,* Either target files or MDOC files must be provided. you can provide a single MDOC file, using the flag =--mdoc_file==
 
 *Movie files*
 

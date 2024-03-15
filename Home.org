@@ -145,7 +145,7 @@ else
 fi
 #+END_EXAMPLE
 
-C. Source this newly-created file with: 
+D. Source this newly-created file with: 
 
 =source snartomo.bashrc=
 

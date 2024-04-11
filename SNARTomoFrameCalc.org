@@ -45,7 +45,9 @@ The number of frames in the MDOC file may be subject to settings in SerialEM, so
 
 *Dose per tilt series*
 
-=snartomo-framecalc --dose_per_ts 133 --eer_file TS/pace_101_280_-51.0_Apr21.eer=
+=snartomo-framecalc --dose_per_ts 133 --mdoc_file TS/lam_ts_001.mrc.mdoc=
+
+If the dose per tilt series is provided, the MDOC file will tell FrameCalc how many micrographs there are per tilt series.
 
 A command line can be generated with Tianming's web GUI: [[https://rubenlab.github.io/snartomo-gui/#/framecalc]]
 

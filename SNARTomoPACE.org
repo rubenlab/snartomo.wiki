@@ -20,13 +20,15 @@ More detailed usage will be described below.
 
 *SerialEM files*
 
-A key input for SNARTomoPace is one or more target files, typically with a filename of the form =*_tgts.txt=. SNARTomoPACE expects the tilt-series MDOC files (typically with a filename of the form =*ts*.mdoc=) to be in the same directory as the target file.
+A key input for SNARTomoPace is one or more target files, typically with a filename of the form =*_tgts.txt=. To briefly summarize how SNARTomoPACE works, it reads the target file, and determines the name of the associated tilt-series MDOC files. New movie files are then scanned, in the sequence in which the corresponding tilt-series MDOC file appears in the target file. SNARTomoPACE expects the corresponding tilt-series MDOC files (typically with a filename of the form =*ts*.mdoc=) to be in the same directory as the target file.
 
-To briefly summarize how SNARTomoPACE works, it reads the target file, and determines the name of the associated tilt-series MDOC files. New movie files are then scanned, in the sequence in which the corresponding tilt-series MDOC file appears in the target file.
+The target file(s) should follow the flag =--target_files=
 
 Note that if multiple target files are specified, they must be enclosed in quotes. Conversely, quotes are not requires around a single target file.
 
-Alternatively,* Either target files or MDOC files must be provided. you can provide a single MDOC file, using the flag =--mdoc_file==
+Alternatively, MDOC files can be provided instead of one or more target files, after the flag =--mdoc_files=
+
+As with target files, if more than one MDOC file is specified, they must be enclosed in quotes.
 
 *Movie files*
 
@@ -38,9 +40,11 @@ In on-the-fly mode, SNARTomoPACE needs a signal to decide when to start computin
 
 If you're not computing on-the-fly (in other words, if you leave out the =--live= flag), you don't need this parameter. Instead, SNARTomo will simply search the contents of the MDOC files, assuming that they are complete.
 
-/NOTE1/: The last angle does not necessarily correspond to the *highest* tilt angle, simply the chronologically *last* tilt angle. Under typical usage, the first tilt angle is positive, and the last tilt angle would then be the most-negative angle.
+/NOTE1/: If the =--last_tilt= flag is provided, it is assumed that all tilt series have the same number of micrographs.
 
-/NOTE2/: It is assumed that every tilt series is collected to the same last angle. If the last angle varies, the program may get stuck while looking for a movie file which will never exist. Instead, run SNARTomoPACE separately for tilt series which are collected to a different last angle.
+/NOTE2/: The last angle does not necessarily correspond to the *highest* tilt angle, simply the chronologically *last* tilt angle. Under typical usage, the first tilt angle is positive, and the last tilt angle would then be the most-negative angle.
+
+/NOTE3/: It is assumed that every tilt series is collected to the same last angle. If the last angle varies, the program may get stuck while looking for a movie file which will never exist. Instead, run SNARTomoPACE separately for tilt series which are collected to a different last angle.
 
 
 ** Getting started
@@ -50,9 +54,9 @@ The examples below will assume that your movies are in EER format. With EERs, a 
 Most settings have a default value. The following parameters are required:
 
   * movie directory -- specified with =--eer_dir=, =--mrc_dir=, or =--tif_dir=, respectively
-  * =--target_files= -- If more than one target file is specified, surround them in quotes.
-  * =--last_tilt= -- required only in live mode
+  * =--target_files= or =--mdoc_files= -- If more than one file is specified, surround them in quotes.
   * =--gain_file= or =--no_gain= -- If you provide neither flag, SNARTomo will assume that you forgot about the gain file.
+  * =--last_tilt= -- required only in live mode
 
 At a minimum, you could simply type =snartomo-pace --target_files "target_files*.txt" --gain_file <gain_reference>= without any further options specified.  I recommend a "dry run", as described below. 
 
@@ -72,13 +76,19 @@ If you are still collecting data, SNARTomo will continue to look for new files, 
 Since SNARTomoPACE is parallelized, it produces output faster, and in a wider variety. Only a summary is written to the console terminal, for example, validation, warnings, and a counter for detected files. Instead, more detailed information will be written to specialized files in the =Logs= output subdirectory. The main log file, =Logs/snartomo.txt=, will closely resemble the screen output. The MotionCor2 output file, =Logs/motioncor2.txt=, will contain the detailed screen output of MotionCor2, et cetera. A more complete list of the log files is listed in the /Outputs/ section.
 
 
-** Batch vs. live mode
+** Live vs. batch mode
 
 Once you are satisfied with the results of the dry run, remove the =--testing= flag. 
 
 The two general ways to process data using SNARTomoPACE are: live (on-the-fly) and batch modes.
 
-*Batch mode*
+*Live mode*
+
+In live mode, the =--live= flag tells SNARTomoPACE to look for new EER files continuously.  In addition, the =--last_tilt= flag tells SNARTomoPACE when to start computing the 3D reconstructions.
+
+=snartomo-pace --target_files "target_files*.txt" --eer_dir frames/ --frame_file motioncor_frame_file --gain_file gain_reference --last_tilt last_tilt_angle --live=
+
+*Batch mode with target files*
 
 In batch mode, the last tilt angle is not required.
 
@@ -86,11 +96,9 @@ In batch mode, the last tilt angle is not required.
 
 In batch mode, the MDOC files will be assumed to be complete, and SNARTomoPACE will not continuously look for new EER files.
 
-*Live mode*
+*Batch mode with MDOC files*
 
-In live mode, the =--live= flag tells SNARTomoPACE to look for new EER files continuously.  In addition, the =--last_tilt= flag tells SNARTomoPACE when to start computing the 3D reconstructions.
-
-=snartomo-pace --target_files "target_files*.txt" --eer_dir frames/ --frame_file motioncor_frame_file --gain_file gain_reference --last_tilt last_tilt_angle --live=
+=snartomo-pace --mdoc_files "mdoc_files*.mdoc" --eer_dir frames/ --frame_file motioncor_frame_file --gain_file gain_reference=
 
 *tmux/screen*
 

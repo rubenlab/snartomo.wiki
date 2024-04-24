@@ -33,21 +33,29 @@ The other free parameter control how many EER frames to combine into one post-Mo
 
 =snartomo-framecalc --dose_per_img 3.24 --num_frames 448=
 
-*Number of frames provided by MDOC* /(NOT RECOMMENDED)/
-
-=snartomo-framecalc --dose_per_img 3.24 --mdoc_file TS/lam_ts_001.mrc.mdoc=
-
-The number of frames in the MDOC file may be subject to settings in SerialEM, so better to use an EER file directly.
-
 *Dose per micrograph*
 
 =snartomo-framecalc --dose_per_img 3.24 --eer_file TS/pace_101_280_-51.0_Apr21.eer=
 
-*Dose per tilt series*
+*Number of frames provided by MDOC* /(NOT RECOMMENDED)/
+
+=snartomo-framecalc --dose_per_img 3.24 --mdoc_file TS/lam_ts_001.mrc.mdoc --eer_dir frames/=
+
+The number of frames in the MDOC file may be subject to settings in SerialEM or TFS Tomo, so by default FrameCalc will check the header of the first EER in the MDOC file. To override this behavior -- that is, to check only the MDOC -- add the =--fast= flag:
+
+=snartomo-framecalc --dose_per_img 3.24 --mdoc_file TS/lam_ts_001.mrc.mdoc --fast=
+
+Alternatively, you can check the number of files in *all* of the EERs in an MDOC file with the =--thorough= flag:
+
+=snartomo-framecalc --dose_per_img 3.24 --mdoc_file TS/lam_ts_001.mrc.mdoc --eer_dir frames/ --thorough=
+
+*Dose per tilt series* /(ALSO NOT RECOMMENDED)/
 
 =snartomo-framecalc --dose_per_ts 133 --mdoc_file TS/lam_ts_001.mrc.mdoc=
 
 If the dose per tilt series is provided, the MDOC file will tell FrameCalc how many micrographs there are per tilt series.
+
+However, the number of images per tilt series may vary in a data set, so this option is discouraged.
 
 A command line can be generated with Tianming's web GUI: [[https://rubenlab.github.io/snartomo-gui/#/framecalc]]
 
@@ -62,4 +70,7 @@ A command line can be generated with Tianming's web GUI: [[https://rubenlab.gith
 | =--eer_file=          | ANY   | None                | Example EER file, required if neither MDOC file nor number of frames provided |
 | =--num_frames=        | INT   | -1                  | Number of frames per EER movie |
 | =--frame_file=        | ANY   | motioncor-frame.txt | Output MotionCor2 frame file |
+| =--fast=              | BOOL  | false               | If using MDOC, flag to get number of frames from MDOC directly |
+| =--eer_dir=           | ANY   | None                | EER directory, required if using MDOC, unless =--fast= flag provided |
+| =--thorough=          | BOOL  | false               | If using MDOC, flag to show number of frames in all EERs |
 | =--verbosity=         | INT   | 2                   | Verbosity level (0..3) |

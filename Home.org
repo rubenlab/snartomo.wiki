@@ -247,9 +247,9 @@ This functionality requires MDOCs.
 
 See the /Outputs/ section below for the color code.
 
-The strategy is adapted from Felix's idea.  It consists of three steps:
+The strategy is adapted from Felix Bäuerlein.  It consists of three steps:
 
-  - Fits the dose rates to a cosine curve (implemented in Python by Tat)
+  - Fits the dose rates to a cosine curve (implemented in Python by Tat Cheng)
   - Removes the points below a threshold dose rate and re-fits
   - Removes the points exceeding a threshold residual
 
@@ -270,8 +270,6 @@ Ruotnocon is controlled with the following parameters:
   * =--do_ruotnocon= -- True or false (default: false)
   * =--ruotnocon_sd= -- Number of standard deviations for residuals, beyond which contours will be removed (default: 3)
 
-See the /Outputs -> 5-Tomo/ section below for an example of the residual plot.
-
 *Contour-removal*
 
 A plot of the sorted residuals can be found in *Images/Contours*:
@@ -289,6 +287,8 @@ The horizontal line represents the cutoff.
 *SNARTomoClassic*
 
 [[https://github.com/rubenlab/snartomo/wiki/SNARTomoClassic][SNARTomoClassic]] is the non-PACE version of SNARTomo. Since the images are collected at a lower rate, a single GPU is sufficient to keep up.
+
+*SNARTomoHeatwave*
 
 [[https://github.com/rubenlab/snartomo/wiki/SNARTomoHeatwave][SNARTomoHeatwave]] is the graphical browser for visualization and curation of SNARTomo output.
 

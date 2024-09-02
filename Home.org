@@ -53,53 +53,55 @@ C. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. 
 #+BEGIN_EXAMPLE
 #!/bin/bash
 
-# Modified 2023-05-15
+# Modified 2024-09-02
 
 ##### PLEASE DEFINE THE FOLLOWING #####
 
-export SNARTOMO_ENV="snartomo"                                                                 # SNARTomo conda environment
-export DENOISE_GPU="true"                                                                      # Denoise (Topaz or JANNI) using GPUs
-export MOTIONCOR2_EXE="/home/tapu/local/motioncor2/1.6.5/MotionCor2_1.6.5_Cuda101_Apr22_2023"  # MotionCor2 exectuable
-export CTFFIND4_BIN="/home/tapu/local/ctffind/4.1.14/bin"                                      # CTFFIND4 directory (not executable)
-export JANNI_ENV="janni_pb320"                                                                 # JANNI conda environment
-export JANNI_MODEL="/home/tapu/local/janni/gmodel_janni_20190703.h5"                           # JANNI "h5" model file
-export TOPAZ_ENV="topaz"                                                                       # TOPAZ conda environment
-export IMOD_BIN="/usr/local/IMOD/bin"                                                          # IMOD executable directory
-export ARETOMO_EXE="/home/tapu/local/aretomo/1.3.3/AreTomo_1.3.3_Cuda101_11212022"             # AreTomo executable
-export CP_EER_LOCAL="false"                                                                    # Copy EER file temporarily to local drive (useful for Falcon 4i data)
-export SNARTOMO_LOCAL="/tmp/SNARTomo-${USER}"                                                  # Local directory for temporary EERs
-export SNARTOMO_SHARE="/dev/shm/SNARTomo-${USER}"                                              # Shared-memory directory
-export ISONET_ENV="isonet"                                                                     # IsoNet conda environment
+export SNARTOMO_CONDA="/home/tapu/local/miniconda3/bin/conda"                                 # Conda path (if conda is not in your $PATH)
+export SNARTOMO_ENV="snartomo"                                                                # SNARTomo conda environment
+export DENOISE_GPU="true"                                                                     # Denoise (Topaz or JANNI) using GPUs
+export MOTIONCOR2_EXE="/home/tapu/local/motioncor2/1.6.4/MotionCor2_1.6.4_Cuda115_Mar312023"  # MotionCor2 exectuable
+export CTFFIND4_BIN="/home/tapu/local/ctffind4/4.1.14/"                                       # CTFFIND4 directory (not executable)
+export JANNI_ENV="janni"                                                                      # JANNI conda environment
+export JANNI_MODEL="/home/tapu/local/janni/gmodel_janni_20190703.h5"                          # JANNI "h5" model file
+export TOPAZ_ENV="topaz"                                                                      # TOPAZ conda environment
+export IMOD_BIN="/usr/local/IMOD/bin"                                                         # IMOD executable directory
+export ARETOMO_EXE="/home/tapu/local/aretomo/1.3.4/AreTomo_1.3.4_Cuda115_Feb22_2023"          # AreTomo executable
+export CP_EER_LOCAL="false"                                                                   # Copy EER file temporarily to local drive (useful for Falcon 4i data)
+export SNARTOMO_LOCAL="/tmp/SNARTomo-${USER}"                                                 # Local directory for temporary EERs
+export SNARTOMO_SHARE="/dev/shm/SNARTomo-${USER}"                                             # Shared-memory directory
+export ISONET_ENV="isonet"                                                                    # IsoNet conda environment
 
 # Global parameters
 export SNARTOMO_VOLTAGE=300.0                                     # Acceleration voltage (kV) -- F20: 200, Krios: 300
 export SNARTOMO_INTERVAL=2                                        # Monitors files & resources every N seconds
-export SNARTOMO_MINFRAMES=400                                     # Minimum number of frames (EERs only) before warning
-export SNARTOMO_MAXFRAMES=1200                                    # Maximum number of frames (EERs only) before warning
+export SNARTOMO_MINFRAMES=200                                     # Minimum number of frames (EERs only) before warning
+export SNARTOMO_MAXFRAMES=600                                     # Maximum number of frames (EERs only) before warning
 export SNARTOMO_EER_WAIT=8                                        # (seconds) EER files are copied locally if header takes longer than this time
+export SNARTOMO_WAIT_TIME=120.0                                   # (seconds) How long to wait for MotionCor2 or CTFFIND4 /tmp files to be removed
 export SNARTOMO_RUOTNOCON_SD=3.0                                  # Contours with eTomo residuals greater than this multiple of sigma will be removed
 # 
 # SNARTomoPACE only
+export SNARTOMO_GPUS="0"                                          # GPUs to use, delimited with spaces
 export SNARTOMO_TILT_TOLERANCE=0.2                                # Angle difference of last tilt +/- this value will signal end of series
 export SNARTOMO_RAM_WARN=20                                       # Free system memory (GB) before warning printed
 export SNARTOMO_RAM_KILL=10                                       # Free system memory (GB) before exiting
 export SNARTOMO_IMOD_SLOTS=2                                      # Maximum number of IMOD processes to run concurrently
 
 # MotionCor2
-export SNARTOMO_MC2_WAIT=120.0                                    # (seconds) How long to wait for /tmp/MotionCor2_FreeGpus.txt to be removed
 export SNARTOMO_MC2_PATCH="0 0"                                   # number of patches in x y, delimited by spaces
 
 # CTFFIND
 export SNARTOMO_CTF_SLOTS=2                                       # Maximum number of CTFFIND4 processes to run concurrently (PACE only)
 export SNARTOMO_CTF_CS=2.7                                        # Spherical aberration (mm) -- F20: 2.0, Krios: 2.7
 export SNARTOMO_AC=0.07                                           # Amplitude contrast: 0.07-0.1 for cryo data, 0.14-0.2 for neg.stain data
-export SNARTOMO_CTF_BOXSIZE=512                                   # Box size, pixels
+export SNARTOMO_CTF_BOXSIZE=512                                   # Box size
 export SNARTOMO_CTF_RESLO=30.0                                    # (Angstroms) Low resolution limit for CTF fitting
 export SNARTOMO_CTF_RESHI=9.0                                     # (Angstroms) High resolution limit for CTF fitting
 export SNARTOMO_CTF_DFLO=30000.0                                  # (Angstroms) Minimal defocus value to consider during fitting
 export SNARTOMO_CTF_DFHI=70000.0                                  # (Angstroms) Maximal defocus value to consider during fitting
-export SNARTOMO_DF_STEP=500.0                                     # (Angstroms) Defocus step
-export SNARTOMO_CTF_DAST=1000                                     # (Angstroms) Astigmatism constraint
+export SNARTOMO_DF_STEP=500.0                                     # Defocus step
+export SNARTOMO_CTF_DAST=1000                                     # Astigmatism restraint
 
 # JANNI
 export SNARTOMO_JANNI_BATCH=4                                     # Number of patches predicted in parallel
@@ -124,7 +126,7 @@ export SNARTOMO_BP_METHOD=1                                       # Reconstructi
 export SNARTOMO_FLIPVOL=1                                         # (boolean) Flip coordinates axes (1: yes, 0: no)
 export SNARTOMO_TRANSFILE=1                                       # (boolean) Generate IMOD XF files
 export SNARTOMO_ARETOMO_PATCH="0 0"                               # Number of patches in x & y (slows down alignment)
-export SNARTOMO_ARETOMO_TIME=30m                                  # Maximum duration, AreTomo sometimes hangs
+export SNARTOMO_ARETOMO_TIME=60m                                  # Maximum duration, AreTomo sometimes hangs
 
 # IsoNet parameter
 export SNARTOMO_SNRFALLOFF=0.7                                    # Signal-to-noise falloff
@@ -135,19 +137,70 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
   echo -e "\nERROR! Script '${BASH_SOURCE[0]}' is being executed!"
   echo -e   "  Please run it with: source ${BASH_SOURCE[0]}\n"
 else
-  echo "script ${BASH_SOURCE[0]} is being sourced..."
+  # Check if conda is in your PATH
+  if ! [[ $(type -P conda) ]] ; then
+    # Ensure that exectuable exists
+    if ! [[ -e "${SNARTOMO_CONDA}" ]] ; then
+      echo -e "\nERROR! Conda executable '${SNARTOMO_CONDA}' does not exist!"
+      echo -e   "  Install Anaconda (https://www.anaconda.com/products/distribution) or Miniconda (https://docs.conda.io/en/latest/miniconda.html) and continue...\n"
+      return
+    fi
+  fi
+
+  # If conda isn't initialized, then initialize it
+  if [[ $CONDA_SHLVL -eq 0 ]] ; then
+    echo "Initializing conda..."
+
+    CONDA_BINDIR=$(dirname ${SNARTOMO_CONDA})
+    CONDA_TOPDIR=$(dirname ${CONDA_BINDIR})
+
+    __conda_setup="$('${SNARTOMO_CONDA}' 'shell.bash' 'hook' 2> /dev/null)"
+    if [ $? -eq 0 ]; then
+      eval "$__conda_setup"
+    else
+      if [ -f "${CONDA_TOPDIR}/etc/profile.d/conda.sh" ]; then
+        . "${CONDA_TOPDIR}/etc/profile.d/conda.sh"
+      else
+        export PATH="$CONDA_BINDIR:$PATH"
+      fi
+    fi
+    unset __conda_setup
+  fi
+
+  echo -e "\nScript ${BASH_SOURCE[0]} is being sourced..."
   conda activate ${SNARTOMO_ENV}
 
-  export SNARTOMO_DIR="$(dirname $BASH_SOURCE)"
+  export SNARTOMO_DIR="$( realpath $(dirname $BASH_SOURCE) )"
   export PATH="$PATH:$SNARTOMO_DIR"
+  echo -e "Added '$SNARTOMO_DIR' to PATH"
 
-  echo -e "\nAdded '$SNARTOMO_DIR' to PATH\n"
+  # Sanity check
+  if [[ "${CONDA_DEFAULT_ENV}" != "${SNARTOMO_ENV}" ]] ; then
+    echo -e "\nERROR! Current conda environment ('${CONDA_DEFAULT_ENV}') is not '${SNARTOMO_CONDA}'!"
+    echo -e   "  Fix $(realpath ${BASH_SOURCE[0]}) or set conda environment manually\n"
+    return
+  else
+    echo "Activated conda environment '${CONDA_DEFAULT_ENV}'"
+  fi
+
+  # Conda's Gnuplot gives me a warning
+  export GNUPLOT_DRIVER_DIR="$CONDA_PREFIX/libexec/gnuplot/$(gnuplot --version | cut -d' ' -f 2)"
+  echo
 fi
+
 #+END_EXAMPLE
 
 D. Source this newly-created file with: 
 
-=source snartomo.bashrc=
+=source $SNARTOMO_DIRECTORY/snartomo.bashrc=
+
+Substitute the path of =$SNARTOMO_DIRECTORY= as needed.
+
+I suggest creating an alias, and adding it to your =~/.bashrc= file, that is:
+
+=alias use_snartomo='source $SNARTOMO_DIRECTORY/snartomo.bashrc'=
+
+From any new terminal, entering =use_snartomo= will henceforth source this file.
 
 * Inputs
 

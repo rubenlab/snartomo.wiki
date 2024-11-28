@@ -73,3 +73,10 @@ A full description of the filter options can be found at [[https://ffmpeg.org/ff
 | `--save_imgs`  | BOOL | False                  | Flag to save intermediate images |
 | `--imod_dir`   | ANY  | set in snartomo.bashrc | IMOD executable directory |
 | `--temp_local` | ANY  | set in snartomo.bashrc | Directory for temporary files |
+
+# Troubleshooting
+
+### Video looks corrupted and pixelated in some movie players
+
+Some videos look corrupted and pixelated using specific video players, e.g., vlc. In preliminary tests, using AVI format videos alleviated this problem, so the default format was changed to AVI.
+

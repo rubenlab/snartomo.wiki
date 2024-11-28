@@ -61,11 +61,13 @@ A full description of the filter options can be found at [[https://ffmpeg.org/ff
 | Flag           | Type | Default                | Description |
 | :------------- | :--- | :--------------------- | :---------- |
 | `--bin`        | INT  | 1                      | Downsampling factor |
-| `--output`     | ANY  | None                   | Output filename stem (w/o extension, default->stem of input) |
+| `--output`     | ANY  | None                   | Output filename stem (w/ extension, default->stem of input + default_format) |
 | `--axis`       | ANY  | None                   | Axis to animate (stack default -> 'z', volume default -> shortest axis) |
 | `--range`      | ANY  | None                   | Range of images (single value for central N, quoted & space-delimited for first+last) |
 | `--options`    | ANY  | None                   | For complete options see [FFmpeg.org](https://ffmpeg.org/ffmpeg-filters.html#eq), see example above |
+| `--zigzag`     | BOOL | False                  | Flag to play video forward and backward |
 | `--fps`        | INT  | 25                     | Frames per second |
+| `--format`     | ANY  | avi                    | Video format |
 | `--bps`        | ANY  | None                   | Bit rate, bits per second (default -> automatic) |
 | `--verbosity`  | INT  | 2                      | Verbosity level (0..4) |
 | `--save_imgs`  | BOOL | False                  | Flag to save intermediate images |

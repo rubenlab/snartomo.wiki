@@ -321,7 +321,10 @@ For eTomo reconstructions, the routine for removing bad contours is called "Ruot
 Ruotnocon is controlled with the following parameters:
 
   * =--do_ruotnocon= -- True or false (default: false)
-  * =--ruotnocon_sd= -- Number of standard deviations for residuals, beyond which contours will be removed (default: 3)
+  * =--ruotnocon_sd= -- Number of standard deviations for residuals, beyond which contours will be removed (default: 3.0)
+  * =--ruotnocon_nm= -- Residual cutoff in nanometers (default: 999.9)
+    * lower of this and the sigma cutoff will be used
+    * useful if sigma high, e.g., due to the presence of ice
 
 *Contour-removal*
 

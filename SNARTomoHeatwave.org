@@ -181,3 +181,11 @@ Then, assuming this file is found at "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
 =export LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6=
 
 If this solution makes the warning go away, add this line to your "snartomo.bashrc" so that you don't have to enter it every time.
+
+*Slowness when right-clicking*
+
+If, when right-clicking to open a file, the Heatwave window becomes unresponsive, the cause *may* be because it is trying to run programs off of a slow network drive, particularly the IMOD executables. Heatwave is probably not frozen, merely slow. Wait several seconds to see if it recovers.
+
+One way to test for this cause is by running Heatwave with =--verbosity 7= (or more). If there is a delay between the calls to IMOD's "header," then this is the problem. 
+
+If this is indeed the cause, see if you can run a local version of IMOD.

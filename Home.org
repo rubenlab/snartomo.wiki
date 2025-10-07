@@ -48,7 +48,11 @@ B. Clone repository
 
 =git clone https://github.com/rubenlab/snartomo.git=
 
-C. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. For example:
+C. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. 
+
+/NOTE:/ Performance may suffer if executables are on a slow network drive.
+
+For example:
 
 #+BEGIN_EXAMPLE
 #!/bin/bash

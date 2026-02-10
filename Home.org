@@ -40,13 +40,13 @@ It is assumed that you have working versions of the following:
 
 A. Create and activate conda environment
 
-=conda create --name snartomo python=3.7 matplotlib scipy tqdm mrcfile gnuplot pyqt pillow --channel conda-forge --yes=
+~conda create --name snartomo python=3.7 matplotlib scipy tqdm mrcfile gnuplot pyqt pillow --channel conda-forge --yes~
 
-=conda activate snartomo=
+~conda activate snartomo~
 
 B. Clone repository
 
-=git clone https://github.com/rubenlab/snartomo.git=
+~git clone https://github.com/rubenlab/snartomo.git~
 
 C. Copy =snartomo.bashrc.template= to =snartomo.bashrc=, edit with valid paths. 
 
@@ -196,13 +196,13 @@ fi
 
 D. Source this newly-created file with: 
 
-=source $SNARTOMO_DIRECTORY/snartomo.bashrc=
+~source $SNARTOMO_DIRECTORY/snartomo.bashrc~
 
 Substitute the path of =$SNARTOMO_DIRECTORY= as needed.
 
 I suggest creating an alias, and adding it to your =~/.bashrc= file, that is:
 
-=alias use_snartomo='source $SNARTOMO_DIRECTORY/snartomo.bashrc'=
+~alias use_snartomo='source $SNARTOMO_DIRECTORY/snartomo.bashrc'~
 
 From any new terminal, entering =use_snartomo= will henceforth source this file.
 
@@ -228,7 +228,7 @@ The first value will probably simply be the total number of frames collected. Ho
 
 For the second value, a reasonable rule of thumb is to accumulate 0.15-0.20 electrons per Å\nbsp{}^{2}. For example, at a dose of 3e/Å\nbsp{}^{2} distributed over 600 frames, the dose per EER frame would be 0.005. To accumulate 0.15e/Å\nbsp{}^{2}, you would need to merge 0.15/(3/600) = 30 frames. The line in the frame file would thus be:
 
-=600 30 0.005=
+~600 30 0.005~
 
 In theory, a frames file can have multiple lines, if for example the first N frames were to be handled differently than the next M frames. However, we haven't tested this functionality yet.
 

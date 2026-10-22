@@ -51,7 +51,7 @@ Alternatively, you can check the number of files in *all* of the EERs in an MDOC
 
 *Dose per tilt series* /(ALSO NOT RECOMMENDED)/
 
-=snartomo-framecalc --dose_per_ts 133 --mdoc_file TS/lam_ts_001.mrc.mdoc=
+=snartomo-framecalc --dose_per_ts 133 --mdoc_file TS/lam_ts_001.mrc.mdoc --eer_dir frames/=
 
 If the dose per tilt series is provided, the MDOC file will tell FrameCalc how many micrographs there are per tilt series.
 

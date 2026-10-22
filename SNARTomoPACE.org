@@ -167,7 +167,7 @@ These settings affect multiple steps.
 | =--search_interval= | INT   | set in snartomo.bashrc | Interval to check for files and resources, seconds |
 | =--min_tilt=        | FLOAT | None                   | Minimum (most negative) tilt angle to keep |
 | =--max_tilt=        | FLOAT | None                   | Maximum tilt angle to keep |
-| =--tilt_tolerance=  | FLOAT | set in snartomo.bashrc | Pixel size, Å/px |
+| =--tilt_tolerance=  | FLOAT | set in snartomo.bashrc | Angle difference of last tilt +/- this value will signal end of series |
 | =--slow=            | BOOL  | false                  | In testing mode, simulates a delay in file creation |
 | =--ram_warn=        | FLOAT | set in snartomo.bashrc | Free system memory (GB) before warning printed |
 | =--ram_kill=        | FLOAT | set in snartomo.bashrc | Free system memory (GB) before exiting |
